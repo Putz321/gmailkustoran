@@ -469,9 +469,37 @@
           .gk-empty-state svg { width:min(36vw,108px); }
         }
         @media(prefers-reduced-motion:reduce) { .gk-vector-float { animation:none !important; } }
+
+        /* Panduan sistem storan: modal video */
+        #storan-guide-modal { position:fixed; inset:0; z-index:100010; display:none; align-items:center; justify-content:center; padding:16px; background:rgba(15,23,42,.82); backdrop-filter:blur(8px); }
+        #storan-guide-modal.is-visible { display:flex; }
+        #storan-guide-modal .guide-panel { width:min(100%,560px); max-height:92vh; overflow:auto; background:#fff; border:2.5px solid #111827; border-radius:20px; box-shadow:6px 6px 0 #111827; padding:14px; animation:modalIn .22s ease forwards; }
+        #storan-guide-modal video { display:block; width:100%; max-height:72vh; background:#0f172a; border-radius:12px; object-fit:contain; }
+        @media(max-width:480px) { #storan-guide-modal { padding:10px; } #storan-guide-modal .guide-panel { padding:10px; border-radius:16px; } }
+
     </style>
 </head>
 <body class="bg-white text-ink antialiased selection:bg-mint selection:text-ink">
+
+    <!-- VIDEO PANDUAN SISTEM STORAN -->
+    <div id="storan-guide-modal" role="dialog" aria-modal="true" aria-labelledby="storan-guide-title" onclick="if(event.target===this) closeStoranGuide()">
+        <div class="guide-panel">
+            <div class="flex items-center justify-between gap-3 mb-3">
+                <div>
+                    <h2 id="storan-guide-title" class="text-lg font-extrabold text-ink">Bagaimana Sistem Storan?</h2>
+                    <p class="text-xs font-semibold text-gray-500">Tonton panduan singkat GmailKu.</p>
+                </div>
+                <button type="button" onclick="closeStoranGuide()" class="neo-btn neo-btn-white w-10 h-10 p-0 shrink-0" aria-label="Tutup video panduan">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+            </div>
+            <video id="storan-guide-video" controls playsinline preload="metadata">
+                <source src="1001047821.mp4" type="video/mp4">
+                Browser Anda tidak mendukung pemutaran video.
+            </video>
+            <p class="text-[11px] text-gray-500 font-medium mt-3">Pastikan koneksi internet stabil agar video dapat diputar dengan lancar.</p>
+        </div>
+    </div>
 
     <!-- TOAST CONTAINER -->
     <div id="toast-container" aria-live="polite"></div>
@@ -554,6 +582,7 @@
 
                 <!-- Desktop Auth Buttons -->
                 <div class="hidden md:flex items-center gap-3">
+                    <button type="button" onclick="openStoranGuide()" class="neo-btn neo-btn-butter px-4 py-2 text-sm" aria-haspopup="dialog" aria-controls="storan-guide-modal">Bagaimana Sistem Storan?</button>
                     <button type="button" onclick="switchScreen('screen-login')" class="neo-btn neo-btn-white px-5 py-2 text-sm">Login</button>
                     <button type="button" onclick="switchScreen('screen-signup')" class="neo-btn neo-btn-mint px-5 py-2 text-sm">Daftar</button>
                 </div>
@@ -571,6 +600,7 @@
                 <a href="#landing-about" onclick="closeLandingMenu()" class="block py-2 px-3 rounded-xl font-bold hover:bg-white border-2 border-transparent hover:border-ink">Tentang Kami</a>
                 <a href="#landing-features" onclick="closeLandingMenu()" class="block py-2 px-3 rounded-xl font-bold hover:bg-white border-2 border-transparent hover:border-ink">Fitur</a>
                 <a href="#landing-info" onclick="closeLandingMenu()" class="block py-2 px-3 rounded-xl font-bold hover:bg-white border-2 border-transparent hover:border-ink">Informasi</a>
+                <button type="button" onclick="closeLandingMenu(); openStoranGuide()" class="neo-btn neo-btn-butter w-full py-2.5 text-sm" aria-haspopup="dialog" aria-controls="storan-guide-modal">Bagaimana Sistem Storan?</button>
                 <div class="grid grid-cols-2 gap-3 pt-2 border-t-2 border-ink/10">
                     <button type="button" onclick="closeLandingMenu(); switchScreen('screen-login')" class="neo-btn neo-btn-white py-2.5 text-sm">Login</button>
                     <button type="button" onclick="closeLandingMenu(); switchScreen('screen-signup')" class="neo-btn neo-btn-mint py-2.5 text-sm">Daftar</button>
@@ -849,7 +879,13 @@
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                     <span>Beranda</span>
                 </button>
-                <span class="neo-badge bg-mintLight text-ink">Masuk Akun</span>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="openStoranGuide()" class="neo-btn neo-btn-mint px-3 py-2 text-[11px] sm:text-xs" aria-haspopup="dialog" aria-controls="storan-guide-modal">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6.5A2.5 2.5 0 016.5 4h11A2.5 2.5 0 0120 6.5v11a2.5 2.5 0 01-2.5 2.5h-11A2.5 2.5 0 014 17.5v-11z"/><path stroke-linecap="round" stroke-linejoin="round" d="m10 9 5 3-5 3V9z"/></svg>
+                        <span>Bagaimana Sistem Storan?</span>
+                    </button>
+                    <span class="neo-badge bg-mintLight text-ink hidden sm:inline-flex">Masuk Akun</span>
+                </div>
             </div>
 
 
@@ -1137,6 +1173,9 @@
                     <button type="button" onclick="navigateTo('wallet')" class="hidden sm:inline-flex neo-btn neo-btn-butter px-3.5 py-2 text-xs">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2z"/></svg>
                         <span>Wallet</span>
+                    </button>
+                    <button type="button" onclick="openStoranGuide()" aria-label="Bagaimana Sistem Storan?" title="Bagaimana Sistem Storan?" class="neo-btn neo-btn-mint w-11 h-11 p-0" aria-haspopup="dialog" aria-controls="storan-guide-modal">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path stroke-linecap="round" stroke-linejoin="round" d="m10 8 6 4-6 4V8z"/></svg>
                     </button>
                     <button type="button" onclick="navigateTo('mail')" aria-label="Buka Mail" class="relative neo-btn neo-btn-white w-11 h-11 p-0">
                         <svg class="w-5 h-5 text-ink" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>
@@ -3683,6 +3722,27 @@ Tanggal: ${dateText}`;
         document.addEventListener('visibilitychange', () => {
             if (document.hidden) stopDailyPromoAutoplay();
             else if (document.getElementById('gmailku-daily-promo')?.classList.contains('is-visible')) startDailyPromoAutoplay();
+        });
+
+        function openStoranGuide() {
+            const modal = document.getElementById('storan-guide-modal');
+            const video = document.getElementById('storan-guide-video');
+            if (!modal || !video) return;
+            modal.classList.add('is-visible');
+            document.body.style.overflow = 'hidden';
+            video.currentTime = 0;
+            const playAttempt = video.play();
+            if (playAttempt && typeof playAttempt.catch === 'function') playAttempt.catch(() => {});
+        }
+        function closeStoranGuide() {
+            const modal = document.getElementById('storan-guide-modal');
+            const video = document.getElementById('storan-guide-video');
+            if (video) { video.pause(); video.currentTime = 0; }
+            modal?.classList.remove('is-visible');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') closeStoranGuide();
         });
     </script>
 </body>
