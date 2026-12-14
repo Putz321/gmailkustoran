@@ -8,7 +8,7 @@
     <meta name="keywords" content="Storan Gmail, GmailKu, Stor Gmail, setoran Gmail, platform storan Gmail, riwayat storan Gmail, saldo GmailKu">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="googlebot" content="index, follow">
-    <link rel="canonical" href="https://www.storgmail.my.id/">
+    <link rel="canonical" href="https://gmailkustoran.web.id/">
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -18,24 +18,24 @@
     <meta property="og:site_name" content="GmailKu">
     <meta property="og:title" content="GmailKu – Storan Gmail Amanah &amp; Terpercaya">
     <meta property="og:description" content="GmailKu adalah platform setoran Gmail amanah nomor #1 dan terpercaya, dengan sistem rekap transparan. Pantau riwayat storan, transaksi, dan saldo akun dengan lebih mudah.">
-    <meta property="og:url" content="https://www.storgmail.my.id/">
-    <meta property="og:image" content="https://www.storgmail.my.id/favicon-512.png">
+    <meta property="og:url" content="https://gmailkustoran.web.id/">
+    <meta property="og:image" content="https://gmailkustoran.web.id/favicon-512.png">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="GmailKu – Storan Gmail Amanah &amp; Terpercaya">
     <meta name="twitter:description" content="Platform setoran Gmail dengan sistem rekap transparan.">
-    <meta name="twitter:image" content="https://www.storgmail.my.id/favicon-512.png">
+    <meta name="twitter:image" content="https://gmailkustoran.web.id/favicon-512.png">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "Organization",
-          "@id": "https://www.storgmail.my.id/#organization",
+          "@id": "https://gmailkustoran.web.id/#organization",
           "name": "GmailKu",
-          "url": "https://www.storgmail.my.id/",
+          "url": "https://gmailkustoran.web.id/",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://www.storgmail.my.id/favicon-512.png",
+            "url": "https://gmailkustoran.web.id/favicon-512.png",
             "width": 512,
             "height": 512
           },
@@ -43,12 +43,12 @@
         },
         {
           "@type": "WebSite",
-          "@id": "https://www.storgmail.my.id/#website",
-          "url": "https://www.storgmail.my.id/",
+          "@id": "https://gmailkustoran.web.id/#website",
+          "url": "https://gmailkustoran.web.id/",
           "name": "GmailKu",
           "alternateName": ["Storan Gmail", "Stor Gmail"],
           "inLanguage": "id-ID",
-          "publisher": {"@id": "https://www.storgmail.my.id/#organization"}
+          "publisher": {"@id": "https://gmailkustoran.web.id/#organization"}
         }
       ]
     }
@@ -394,6 +394,18 @@
             animation: modalIn 0.2s ease forwards;
         }
 
+        /* Live activity running text / marquee */
+        #live-activity-container { position:relative; display:block; width:100%; max-width:100%; overflow:hidden; pointer-events:none; }
+        #live-activity-container:empty { display:none; }
+        .live-activity-bar { position:relative; width:100%; height:34px; display:flex; align-items:center; gap:10px; overflow:hidden; padding:0 12px; color:#fff; background:#111827; border-bottom:2px solid #10b981; box-shadow:0 3px 12px rgba(0,0,0,.16); }
+        .live-activity-label { flex:0 0 auto; display:flex; align-items:center; gap:5px; color:#6ee7b7; font-size:10px; font-weight:900; letter-spacing:.08em; }
+        .live-activity-label:before { content:''; width:6px; height:6px; border-radius:50%; background:#34d399; box-shadow:0 0 8px #34d399; }
+        .live-activity-viewport { min-width:0; flex:1; overflow:hidden; white-space:nowrap; }
+        .live-activity-track { display:inline-flex; align-items:center; width:max-content; animation:liveActivityMarquee 34s linear infinite; will-change:transform; }
+        .live-activity-track span { flex:0 0 auto; padding-right:42px; color:#f8fafc; font-size:11px; font-weight:700; }
+        @keyframes liveActivityMarquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+        @media(prefers-reduced-motion:reduce) { .live-activity-track { animation:none; } }
+
         /* Performance: animasi composited, konten panjang dirender saat mendekati viewport. */
         .view-enter, .modal-enter, .reveal-item {
             backface-visibility: hidden;
@@ -463,6 +475,8 @@
 
     <!-- TOAST CONTAINER -->
     <div id="toast-container" aria-live="polite"></div>
+    <!-- LIVE ACTIVITY NOTIFICATIONS -->
+    <div id="live-activity-container" class="relative z-40 w-full" aria-live="polite" aria-atomic="true"></div>
 
     <!-- ========================================== -->
     <!-- BLOCKED ACCOUNT SCREEN                     -->
@@ -1033,7 +1047,7 @@
     <!-- ========================================== -->
     <!-- 6. MAIN SAAS DASHBOARD (AFTER LOGIN)       -->
     <!-- ========================================== -->
-    <div id="app-content" class="hidden min-h-screen bg-creamSoft flex flex-col lg:flex-row gk-soft-scene">
+    <div id="app-content" class="hidden min-h-screen bg-neo-grid flex flex-col lg:flex-row gk-soft-scene">
 
         <!-- DESKTOP SIDEBAR -->
         <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-white border-r-[2.5px] border-ink sticky top-0 h-screen p-5 justify-between z-30">
@@ -1671,6 +1685,38 @@
         const APP_PIN_VALID = "sgsg1122";
 
         // UI Helpers: Toast, Confirm Modal, Mobile Landing Drawer & Scroll Reveal
+        async function copyDanaNumber(value) {
+            const number = String(value || '').replace(/[^0-9]/g, '');
+            if (!number) return showToast('Nomor DANA tidak tersedia.', 'error');
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(number);
+                } else {
+                    const field = document.createElement('textarea');
+                    field.value = number;
+                    field.setAttribute('readonly', '');
+                    field.style.position = 'fixed';
+                    field.style.opacity = '0';
+                    document.body.appendChild(field);
+                    field.select();
+                    const copied = document.execCommand('copy');
+                    field.remove();
+                    if (!copied) throw new Error('copy-failed');
+                }
+                showToast('Nomor DANA ' + number + ' berhasil disalin.', 'success');
+            } catch (_) {
+                showToast('Gagal menyalin nomor DANA. Coba lagi.', 'error');
+            }
+        }
+
+        function setCopyableDanaNumber(elementId, value) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            const number = String(value || '').replace(/[^0-9]/g, '');
+            if (!number) { el.textContent = '-'; return; }
+            el.innerHTML = `<button type="button" class="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 -mr-2 font-extrabold text-ink hover:bg-mint/40 active:scale-95 transition" aria-label="Salin nomor DANA ${number}" title="Klik untuk menyalin nomor DANA" onclick="copyDanaNumber(this.dataset.number)" data-number="${number}"><span>${number}</span><svg aria-hidden="true" class="w-3.5 h-3.5 text-mintDeep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>`;
+        }
+
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
             if (!container) return;
@@ -2618,6 +2664,7 @@
 
         async function handleLogout() {
             if (walletRealtimeChannel) { await supabaseClient.removeChannel(walletRealtimeChannel); walletRealtimeChannel=null; }
+            if (liveActivityChannel) { await supabaseClient.removeChannel(liveActivityChannel); liveActivityChannel=null; }
             if (banRealtimeChannel) {
                 await supabaseClient.removeChannel(banRealtimeChannel).catch(() => {});
                 banRealtimeChannel = null;
@@ -2656,7 +2703,7 @@
 
             document.getElementById('profile-fullname-display').innerText = currentUser.fullName;
             document.getElementById('profile-username-display').innerText = currentUser.username;
-            document.getElementById('profile-dana-no').innerText = currentUser.danaNo;
+            setCopyableDanaNumber('profile-dana-no', currentUser.danaNo);
             document.getElementById('profile-dana-name').innerText = currentUser.danaName;
 
             const adminButton = document.getElementById('btn-open-admin');
@@ -2667,6 +2714,7 @@
             updateStats();
             renderDashboardRecent();
             ensureWalletMailRealtime();
+            ensureLiveActivityRealtime();
             refreshMailUnreadCount();
             loadWalletData();
             loadMonthlyWithdrawalLeaderboard();
@@ -2733,7 +2781,7 @@
             const count = parseInt(countInput) || 0;
 
             document.getElementById('receipt-count').innerText = `${count} Gmail`;
-            document.getElementById('receipt-dana-no').innerText = currentUser ? currentUser.danaNo : '-';
+            setCopyableDanaNumber('receipt-dana-no', currentUser ? currentUser.danaNo : '');
             document.getElementById('receipt-dana-name').innerText = currentUser ? currentUser.danaName : '-';
 
             const now = new Date();
@@ -2866,6 +2914,15 @@ Tanggal: ${nowStr}`;
                 };
 
                 userHistory.unshift(newTransaction);
+                // Catat aktivitas tanpa menyimpan alamat Gmail atau data pembayaran ke feed publik.
+                try {
+                    const { error: activityError } = await supabaseClient.from('live_activity_notifications').insert({
+                        user_id: currentUser.id,
+                        activity_type: 'storan',
+                        item_count: count
+                    });
+                    if (activityError) console.warn('Feed live storan belum tersimpan:', activityError.message);
+                } catch (activityError) { console.warn('Feed live storan:', activityError); }
                 const historyKey = `gmailku_history_${currentUser.username}`;
                 try { localStorage.setItem(historyKey, JSON.stringify(userHistory)); } catch (_) {}
 
@@ -3016,7 +3073,7 @@ Tanggal: ${nowStr}`;
             const amount = Math.max(0, Math.floor(Number(document.getElementById('wallet-withdraw-amount')?.value || 0)));
             const put = (id, value) => { const el=document.getElementById(id); if(el) el.textContent=value; };
             put('withdraw-receipt-amount', formatRupiah(amount));
-            put('withdraw-receipt-number', currentUser?.danaNo || '-');
+            setCopyableDanaNumber('withdraw-receipt-number', currentUser?.danaNo || '');
             put('withdraw-receipt-name', currentUser?.danaName || '-');
             put('withdraw-receipt-date', new Date().toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}));
         }
@@ -3272,6 +3329,99 @@ Tanggal: ${dateText}`;
             await loadAdminWithdrawals();
             await loadMonthlyWithdrawalLeaderboard();
         }
+        // LIVE ACTIVITY: storan aktif 24 jam (ditampilkan pukul 06.00-17.00 WIB),
+        // withdrawal aktif 30 hari. Data feed tidak memuat Gmail / nomor DANA.
+        let liveActivityChannel = null;
+        let liveActivityItems = [];
+        let liveActivitySeen = new Set();
+        let liveActivityRotateTimer = null;
+        let liveActivityIndex = 0;
+        let liveActivityLastFetch = 0;
+
+        function getWibParts(date = new Date()) {
+            const parts = new Intl.DateTimeFormat('en-GB', {
+                timeZone:'Asia/Jakarta', hour:'2-digit', minute:'2-digit', hourCycle:'h23'
+            }).formatToParts(date);
+            const values = Object.fromEntries(parts.map(p => [p.type,p.value]));
+            return { hour:Number(values.hour), minute:Number(values.minute) };
+        }
+        function isStoranLiveWindow() {
+            const {hour} = getWibParts();
+            return hour >= 6 && hour < 17;
+        }
+        function liveActivityIsFresh(item, now = Date.now()) {
+            const created = new Date(item.created_at).getTime();
+            if (!Number.isFinite(created)) return false;
+            const age = now - created;
+            if (item.activity_type === 'withdrawal') return age >= 0 && age <= 30 * 24 * 60 * 60 * 1000;
+            if (item.activity_type === 'storan') return age >= 0 && age <= 24 * 60 * 60 * 1000 && isStoranLiveWindow();
+            return false;
+        }
+        function liveActivityMessage(item) {
+            const isWithdrawal = item.activity_type === 'withdrawal';
+            const time = new Date(item.created_at).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'});
+            return isWithdrawal
+                ? `Penarikan berhasil diproses • ${formatRupiah(item.amount)} • ${time} WIB`
+                : `Storan Gmail baru dikirim • ${Number(item.item_count || 0)} akun Gmail • ${time} WIB`;
+        }
+        function renderLiveActivity(item) {
+            const host = document.getElementById('live-activity-container');
+            if (!host) return;
+            const items = eligibleLiveActivityItems();
+            if (!items.length) { host.innerHTML = ''; return; }
+            const messages = items.map(liveActivityMessage);
+            const content = messages.join('　　 • 　　 ');
+            host.innerHTML = `<div class="live-activity-bar" role="status"><span class="live-activity-label">LIVE</span><div class="live-activity-viewport"><div class="live-activity-track"><span class="live-activity-copy-a"></span><span class="live-activity-copy-b" aria-hidden="true"></span></div></div></div>`;
+            host.querySelector('.live-activity-copy-a').textContent = content + '　　 • 　　 ';
+            host.querySelector('.live-activity-copy-b').textContent = content + '　　 • 　　 ';
+        }
+        function eligibleLiveActivityItems() {
+            return liveActivityItems.filter(item => liveActivityIsFresh(item));
+        }
+        function rotateLiveActivity() {
+            renderLiveActivity(eligibleLiveActivityItems()[0] || null);
+        }
+        async function loadLiveActivity(showLatest = false) {
+            if (!currentUser?.id || !supabaseClient || currentUser.isDemo) return;
+            const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+            const {data,error} = await supabaseClient.from('live_activity_notifications')
+                .select('id,activity_type,amount,item_count,created_at')
+                .gte('created_at', since).order('created_at',{ascending:false}).limit(150);
+            if (error) {
+                console.warn('Live activity belum tersedia. Jalankan SQL feed notifikasi:', error.message);
+                return;
+            }
+            liveActivityItems = Array.isArray(data) ? data : [];
+            liveActivityLastFetch = Date.now();
+            if (showLatest) {
+                const latest = eligibleLiveActivityItems()[0];
+                if (latest) renderLiveActivity(latest);
+            }
+        }
+        function handleIncomingLiveActivity(payload) {
+            const item = payload?.new;
+            if (!item?.id || liveActivitySeen.has(item.id)) return;
+            liveActivitySeen.add(item.id);
+            liveActivityItems.unshift(item);
+            liveActivityItems = liveActivityItems.slice(0,150);
+            if (liveActivityIsFresh(item)) renderLiveActivity(item);
+        }
+        function ensureLiveActivityRealtime() {
+            if (!currentUser?.id || !supabaseClient || currentUser.isDemo) return;
+            loadLiveActivity(true);
+            if (!liveActivityRotateTimer) liveActivityRotateTimer = setInterval(async () => {
+                if (document.hidden) return;
+                if (Date.now() - liveActivityLastFetch > 60000) await loadLiveActivity(false);
+                rotateLiveActivity();
+            }, 60000);
+            if (liveActivityChannel) return;
+            liveActivityChannel = supabaseClient.channel('gmailku-live-activity')
+                .on('postgres_changes',{event:'INSERT',schema:'public',table:'live_activity_notifications'},handleIncomingLiveActivity)
+                .subscribe(status => {
+                    if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') console.warn('Realtime notifikasi aktivitas:', status);
+                });
+        }
+
         function ensureWalletMailRealtime() {
             if(!currentUser?.id || walletRealtimeChannel) return;
             walletRealtimeChannel=supabaseClient.channel('wallet-'+currentUser.id)
@@ -3330,7 +3480,7 @@ Tanggal: ${dateText}`;
             if (error) { out.textContent = 'Gagal mencari: ' + error.message; return; }
             adminSearchResults = data || [];
             if (!adminSearchResults.length) { out.innerHTML = '<p class="text-gray-500 font-semibold">Tidak ada akun dengan nomor DANA tersebut.</p>'; return; }
-            out.innerHTML = adminSearchResults.map((u,i) => `<div class="neo-box-inner p-3 space-y-1.5 bg-cream"><div class="font-extrabold text-ink">${escapeAdminHtml(u.full_name)}</div><div>Nomor DANA: <b>${escapeAdminHtml(u.dana_no || u.dana_number)}</b></div><div>Nama DANA: ${escapeAdminHtml(u.dana_name)}</div><div class="break-all text-gray-600">User ID: ${escapeAdminHtml(u.id)}</div><button type="button" onclick="adminBanUser(${i})" class="neo-btn neo-btn-rose w-full py-2 text-xs mt-1">BANNED USER</button></div>`).join('');
+            out.innerHTML = adminSearchResults.map((u,i) => { const dana = String(u.dana_no || u.dana_number || '').replace(/[^0-9]/g, ''); return `<div class="neo-box-inner p-3 space-y-1.5 bg-cream"><div class="font-extrabold text-ink">${escapeAdminHtml(u.full_name)}</div><div class="flex items-center justify-between gap-2"><span>Nomor DANA:</span><button type="button" onclick="copyDanaNumber(this.dataset.number)" data-number="${dana}" class="inline-flex items-center gap-1 rounded-lg px-2 py-1 font-extrabold text-ink hover:bg-mint/40" title="Klik untuk menyalin">${escapeAdminHtml(dana)} <span class="text-mintDeep">▢</span></button></div><div>Nama DANA: ${escapeAdminHtml(u.dana_name)}</div><div class="break-all text-gray-600">User ID: ${escapeAdminHtml(u.id)}</div><button type="button" onclick="adminBanUser(${i})" class="neo-btn neo-btn-rose w-full py-2 text-xs mt-1">BANNED USER</button></div>`; }).join('');
         }
 
         async function adminBanUser(index) {
