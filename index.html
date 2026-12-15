@@ -477,7 +477,30 @@
         #storan-guide-modal video { display:block; width:100%; max-height:72vh; background:#0f172a; border-radius:12px; object-fit:contain; }
         @media(max-width:480px) { #storan-guide-modal { padding:10px; } #storan-guide-modal .guide-panel { padding:10px; border-radius:16px; } }
 
+    
+        .reveal-item[data-gsap-reveal="1"] {
+            transition: none !important;
+            will-change: opacity, transform;
+        }
+        /* Feedback sentuh tetap terasa meski Motion CDN tidak tersedia. */
+        .neo-btn, .neo-card-hover { transform-origin: center; transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease; }
+        .neo-btn:active { transform: translateY(2px) scale(.975); }
+        .neo-card-hover:active { transform: translateY(-2px) scale(.992); }
+        html.lenis, html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-stopped { overflow: hidden; }
+        @media (prefers-reduced-motion: reduce) {
+            .neo-btn, .neo-card-hover { transition: none !important; }
+        }
+
     </style>
+
+    <style>
+        /* Critical startup rule: loading overlay can always be dismissed even if Tailwind/CDN fails. */
+        #screen-loading.hidden { display: none !important; }
+    </style>
+    <!-- Motion libraries are loaded asynchronously after the page becomes interactive. -->
+
 </head>
 <body class="bg-white text-ink antialiased selection:bg-mint selection:text-ink">
 
@@ -583,6 +606,10 @@
                 <!-- Desktop Auth Buttons -->
                 <div class="hidden md:flex items-center gap-3">
                     <button type="button" onclick="openStoranGuide()" class="neo-btn neo-btn-butter px-4 py-2 text-sm" aria-haspopup="dialog" aria-controls="storan-guide-modal">Bagaimana Sistem Storan?</button>
+                    <a id="app-download-nav" href="https://sfl.gl/Y38e" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-butter px-4 py-2 text-sm inline-flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
+                        Download Aplikasi
+                    </a>
                     <button type="button" onclick="switchScreen('screen-login')" class="neo-btn neo-btn-white px-5 py-2 text-sm">Login</button>
                     <button type="button" onclick="switchScreen('screen-signup')" class="neo-btn neo-btn-mint px-5 py-2 text-sm">Daftar</button>
                 </div>
@@ -596,6 +623,10 @@
 
             <!-- Mobile Drawer -->
             <div id="landing-mobile-menu" class="hidden md:hidden border-t-2 border-ink bg-cream px-4 py-4 space-y-3">
+                <a id="app-download-mobile" href="https://sfl.gl/Y38e" target="_blank" rel="noopener noreferrer" onclick="closeLandingMenu()" class="neo-btn neo-btn-butter w-full justify-center inline-flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
+                    Download Aplikasi Version
+                </a>
                 <a href="#landing-hero" onclick="closeLandingMenu()" class="block py-2 px-3 rounded-xl font-bold hover:bg-white border-2 border-transparent hover:border-ink">Beranda</a>
                 <a href="#landing-about" onclick="closeLandingMenu()" class="block py-2 px-3 rounded-xl font-bold hover:bg-white border-2 border-transparent hover:border-ink">Tentang Kami</a>
                 <a href="#landing-features" onclick="closeLandingMenu()" class="block py-2 px-3 rounded-xl font-bold hover:bg-white border-2 border-transparent hover:border-ink">Fitur</a>
@@ -639,6 +670,10 @@
                         <button type="button" onclick="switchScreen('screen-login')" class="neo-btn neo-btn-white px-7 py-3.5 text-base">
                             <span>Login Akun</span>
                         </button>
+                        <a id="app-download-btn" href="https://sfl.gl/Y38e" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-butter px-7 py-3.5 text-base inline-flex items-center justify-center gap-2 basis-full w-fit mx-auto">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
+                            <span>Download Aplikasi Version</span>
+                        </a>
                     </div>
 
                     <div class="pt-3">
@@ -1824,7 +1859,43 @@
         }
 
         function initScrollReveal() {
-            const els = document.querySelectorAll('.reveal-item');
+            const els = Array.from(document.querySelectorAll('.reveal-item'));
+            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduceMotion) {
+                els.forEach(el => el.classList.add('is-revealed'));
+                return;
+            }
+
+            if (window.gsap && window.ScrollTrigger) {
+                gsap.registerPlugin(ScrollTrigger);
+                els.forEach((el, index) => {
+                    if (el.dataset.gsapReveal === '1') return;
+                    el.dataset.gsapReveal = '1';
+                    gsap.fromTo(el,
+                        { autoAlpha: 0, y: 42, scale: 0.985, filter: 'blur(4px)' },
+                        {
+                            autoAlpha: 1, y: 0, scale: 1, filter: 'blur(0px)',
+                            duration: 0.88, delay: Math.min((index % 4) * 0.055, 0.16),
+                            ease: 'power3.out', clearProps: 'filter,transform',
+                            scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+                        }
+                    );
+                });
+
+                // Ilustrasi hero bergerak perlahan mengikuti scroll, bukan hanya fade-in.
+                const heroArt = document.querySelector('#landing-hero .lg\:col-span-5 > div');
+                if (heroArt && !heroArt.dataset.gsapParallax) {
+                    heroArt.dataset.gsapParallax = '1';
+                    gsap.to(heroArt, {
+                        y: -42, ease: 'none',
+                        scrollTrigger: { trigger: '#landing-hero', start: 'top top', end: 'bottom top', scrub: 0.8 }
+                    });
+                }
+                ScrollTrigger.refresh();
+                return;
+            }
+
+            // Fallback jika CDN animasi tidak dapat dimuat.
             if (!('IntersectionObserver' in window)) {
                 els.forEach(el => el.classList.add('is-revealed'));
                 return;
@@ -1840,7 +1911,6 @@
             els.forEach(el => obs.observe(el));
         }
 
-        // JADWAL MARKET: Senin-Jumat 06:00-17:00 WIB; Sabtu-Minggu tutup.
         function isMarketOpenNow() {
             const parts = new Intl.DateTimeFormat('en-GB', {
                 timeZone: 'Asia/Jakarta', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
@@ -2433,25 +2503,55 @@
             });
         }
 
-        window.onload = function() {
-            initScrollReveal();
-            startLoadingScreen();
-        };
+        let gmailkuStartupStarted = false;
+        let gmailkuSessionCheckStarted = false;
+        let gmailkuLoadingInterval = null;
+
+        function finishGmailKuStartup() {
+            if (gmailkuSessionCheckStarted) return;
+            gmailkuSessionCheckStarted = true;
+            if (gmailkuLoadingInterval) clearInterval(gmailkuLoadingInterval);
+            const screen = document.getElementById('screen-loading');
+            const bar = document.getElementById('loading-bar');
+            if (bar) bar.style.width = '100%';
+            if (screen) screen.classList.add('hidden');
+            window.dispatchEvent(new Event('gmailku:app-ready'));
+            try {
+                const result = checkUserSession();
+                if (result && typeof result.catch === 'function') {
+                    result.catch(error => console.error('Pemeriksaan sesi gagal:', error));
+                }
+            } catch (error) {
+                console.error('Gagal memeriksa sesi:', error);
+            }
+        }
 
         function startLoadingScreen() {
+            if (gmailkuStartupStarted) return;
+            gmailkuStartupStarted = true;
             const bar = document.getElementById('loading-bar');
             let progress = 0;
-            const interval = setInterval(() => {
-                progress += 25;
+            gmailkuLoadingInterval = setInterval(() => {
+                progress = Math.min(progress + 25, 100);
                 if (bar) bar.style.width = progress + '%';
                 if (progress >= 100) {
-                    clearInterval(interval);
-                    setTimeout(() => {
-                        document.getElementById('screen-loading')?.classList.add('hidden');
-                        checkUserSession();
-                    }, 300);
+                    clearInterval(gmailkuLoadingInterval);
+                    setTimeout(finishGmailKuStartup, 220);
                 }
-            }, 140);
+            }, 110);
+            // Safety net: startup must never depend on an external CDN or a window load event.
+            setTimeout(finishGmailKuStartup, 2400);
+        }
+
+        // Start as soon as HTML is parsed; do not wait for external scripts, images or CDN requests.
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                initScrollReveal();
+                startLoadingScreen();
+            }, { once: true });
+        } else {
+            initScrollReveal();
+            startLoadingScreen();
         }
 
         let landingLeaderboardChannel = null;
@@ -3793,5 +3893,131 @@ Tanggal: ${dateText}`;
             if (event.key === 'Escape') closeStoranGuide();
         });
     </script>
+
+
+    <!-- GmailKu animation runtime: all external animation libraries load without blocking startup. -->
+    <script>
+    (function () {
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let heroPlayed = false;
+        let revealInitialized = false;
+
+        function loadScript(src) {
+            return new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = src;
+                script.async = true;
+                script.onload = () => resolve(true);
+                script.onerror = () => reject(new Error('Tidak dapat memuat ' + src));
+                document.head.appendChild(script);
+            });
+        }
+
+        function playHeroIntro() {
+            if (heroPlayed || prefersReduced || !window.gsap) return;
+            const hero = document.querySelector('#landing-hero');
+            if (!hero) return;
+            heroPlayed = true;
+            const targets = hero.querySelectorAll('.neo-badge, h1, p, .neo-btn, svg, .neo-card');
+            window.gsap.fromTo(targets,
+                { autoAlpha: 0, y: 24, scale: 0.985 },
+                { autoAlpha: 1, y: 0, scale: 1, duration: 0.72, stagger: 0.055, ease: 'power3.out', clearProps: 'transform' }
+            );
+        }
+
+        function initLenis() {
+            if (prefersReduced || !window.Lenis || !window.gsap || window.gmailKuLenis) return;
+            try {
+                const lenis = new window.Lenis({
+                    autoRaf: false, duration: 1.05, smoothWheel: true,
+                    syncTouch: true, touchInertiaMultiplier: 1.15,
+                    wheelMultiplier: 0.9, anchors: true
+                });
+                window.gmailKuLenis = lenis;
+                if (window.ScrollTrigger) lenis.on('scroll', window.ScrollTrigger.update);
+                const tick = time => lenis.raf(time * 1000);
+                window.gsap.ticker.add(tick);
+                window.gsap.ticker.lagSmoothing(0);
+                window.addEventListener('pagehide', () => {
+                    window.gsap.ticker.remove(tick);
+                    lenis.destroy();
+                    window.gmailKuLenis = null;
+                }, { once: true });
+            } catch (error) { console.warn('Lenis gagal dimulai; memakai scroll bawaan:', error); }
+        }
+
+        function initGsapEffects() {
+            if (prefersReduced || !window.gsap) return;
+            if (window.ScrollTrigger) window.gsap.registerPlugin(window.ScrollTrigger);
+            if (!revealInitialized) {
+                revealInitialized = true;
+                document.querySelectorAll('.reveal-item').forEach((el, index) => {
+                    if (el.dataset.gsapReveal === '1') return;
+                    el.dataset.gsapReveal = '1';
+                    window.gsap.fromTo(el,
+                        { autoAlpha: 0, y: 34, scale: 0.99 },
+                        { autoAlpha: 1, y: 0, scale: 1, duration: 0.72,
+                          delay: (index % 3) * 0.045, ease: 'power2.out', clearProps: 'transform',
+                          scrollTrigger: window.ScrollTrigger ? { trigger: el, start: 'top 90%', once: true } : undefined }
+                    );
+                });
+            }
+            const heroArt = document.querySelector('#landing-hero .gk-vector-wrap');
+            if (heroArt && window.ScrollTrigger && !heroArt.dataset.gsapParallax) {
+                heroArt.dataset.gsapParallax = '1';
+                window.gsap.to(heroArt, { y: -28, ease: 'none', scrollTrigger: {
+                    trigger: '#landing-hero', start: 'top top', end: 'bottom top', scrub: 0.7
+                }});
+            }
+            if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+        }
+
+        function initMotionInteractions() {
+            const api = window.GmailKuMotion;
+            if (!api || !api.hover || !api.animate) return;
+            document.querySelectorAll('.neo-card-hover, #app-download-btn, #app-download-nav, #app-download-mobile, .neo-btn').forEach(el => {
+                if (el.dataset.motionBound === '1') return;
+                el.dataset.motionBound = '1';
+                api.hover(el,
+                    () => api.animate(el, { y: -4, scale: 1.015 }, { duration: 0.2, easing: 'ease-out' }),
+                    () => api.animate(el, { y: 0, scale: 1 }, { duration: 0.22, easing: 'ease-out' })
+                );
+            });
+        }
+
+        function onAppReady() { playHeroIntro(); }
+        window.addEventListener('gmailku:app-ready', onAppReady);
+        if (document.readyState !== 'loading') onAppReady();
+        else document.addEventListener('DOMContentLoaded', onAppReady, { once: true });
+
+        // Start external downloads after DOM is interactive. Failures are intentionally non-fatal.
+        const startLibraries = () => {
+            if (prefersReduced) return;
+            (async () => {
+                try {
+                    await loadScript('https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js');
+                    try { await loadScript('https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollTrigger.min.js'); } catch (e) { console.warn(e); }
+                    try { await loadScript('https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.min.js'); } catch (e) { console.warn(e); }
+                    initGsapEffects();
+                    initLenis();
+                    playHeroIntro();
+                } catch (error) {
+                    console.warn('GSAP tidak tersedia; situs tetap berjalan dengan animasi CSS:', error);
+                }
+                try {
+                    const motion = await import('https://cdn.jsdelivr.net/npm/motion@12.23.12/+esm');
+                    window.GmailKuMotion = motion;
+                    initMotionInteractions();
+                } catch (error) {
+                    console.warn('Motion tidak tersedia; interaksi bawaan tetap aktif:', error);
+                }
+            })();
+        };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startLibraries, { once: true });
+        else startLibraries();
+        window.addEventListener('resize', () => { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); }, { passive: true });
+    })();
+    </script>
+
 </body>
 </html>
