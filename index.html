@@ -493,6 +493,225 @@
             .neo-btn, .neo-card-hover { transition: none !important; }
         }
 
+
+        /* Leaderboard Rank SVG Sparkle & Sheen Animations */
+        @keyframes goldTrophyGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 2px rgba(250, 204, 21, 0.7)) drop-shadow(0 0 6px rgba(245, 158, 11, 0.45));
+                transform: scale(1);
+            }
+            50% {
+                filter: drop-shadow(0 0 4px rgba(254, 240, 138, 0.95)) drop-shadow(0 0 10px rgba(245, 158, 11, 0.85));
+                transform: scale(1.04);
+            }
+        }
+        @keyframes goldStarTwinkle {
+            0%, 100% {
+                opacity: 0.25;
+                transform: scale(0.55) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.22) rotate(22deg);
+            }
+        }
+        @keyframes goldShimmerSweep {
+            0% {
+                transform: translateX(-26px) skewX(-20deg);
+                opacity: 0;
+            }
+            30% {
+                opacity: 0.9;
+            }
+            65% {
+                transform: translateX(28px) skewX(-20deg);
+                opacity: 0;
+            }
+            100% {
+                transform: translateX(28px) skewX(-20deg);
+                opacity: 0;
+            }
+        }
+        @keyframes bronzeMedalSubtleGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 1px rgba(205, 127, 50, 0.25));
+            }
+            50% {
+                filter: drop-shadow(0 0 3px rgba(217, 119, 6, 0.45));
+            }
+        }
+        @keyframes bronzeStarSubtle {
+            0%, 100% {
+                opacity: 0.2;
+                transform: scale(0.75);
+            }
+            50% {
+                opacity: 0.72;
+                transform: scale(1);
+            }
+        }
+        .lb-top1-trophy {
+            animation: goldTrophyGlow 2.1s ease-in-out infinite;
+            transform-origin: center;
+        }
+        .lb-top1-star-1 {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: goldStarTwinkle 1.45s ease-in-out infinite;
+        }
+        .lb-top1-star-2 {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: goldStarTwinkle 1.75s ease-in-out 0.45s infinite;
+        }
+        .lb-top1-star-3 {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: goldStarTwinkle 1.6s ease-in-out 0.9s infinite;
+        }
+        .lb-top1-star-4 {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: goldStarTwinkle 1.9s ease-in-out 0.25s infinite;
+        }
+        .lb-top1-sheen {
+            animation: goldShimmerSweep 2.6s ease-in-out infinite;
+        }
+        .lb-top2-medal {
+            animation: bronzeMedalSubtleGlow 3.6s ease-in-out infinite;
+        }
+        .lb-top2-star {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: bronzeStarSubtle 3.2s ease-in-out infinite;
+        }
+
+        /* Leaderboard Card Background Styles (Top 1 Gold Sparkle + Stars, Top 2 Subtle Bronze, Top 3 Matte Brown) */
+        @keyframes lbCardGoldShimmer {
+            0% {
+                transform: translateX(-140%) skewX(-22deg);
+            }
+            55%, 100% {
+                transform: translateX(260%) skewX(-22deg);
+            }
+        }
+        @keyframes lbCardGoldPulse {
+            0%, 100% {
+                box-shadow: 3px 3px 0 #111827, 0 0 8px rgba(250, 204, 21, 0.45);
+            }
+            50% {
+                box-shadow: 3px 3px 0 #111827, 0 0 16px rgba(245, 158, 11, 0.78), inset 0 0 14px rgba(255, 251, 235, 0.75);
+            }
+        }
+        @keyframes lbCardStarTwinkle {
+            0%, 100% {
+                opacity: 0.22;
+                transform: scale(0.55) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2) rotate(22deg);
+            }
+        }
+        @keyframes lbCardBronzeShimmer {
+            0% {
+                transform: translateX(-150%) skewX(-20deg);
+            }
+            65%, 100% {
+                transform: translateX(270%) skewX(-20deg);
+            }
+        }
+        .lb-card-top1 {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #FFFBEB 0%, #FEF08A 28%, #FACC15 62%, #F59E0B 100%) !important;
+            animation: lbCardGoldPulse 2.3s ease-in-out infinite;
+        }
+        .lb-card-top1::before {
+            content: "";
+            position: absolute;
+            top: -20%;
+            left: 0;
+            width: 38%;
+            height: 140%;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.78) 50%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+            animation: lbCardGoldShimmer 2.7s ease-in-out infinite;
+            z-index: 0;
+        }
+        .lb-card-top1 > * {
+            position: relative;
+            z-index: 1;
+        }
+        .lb-card-stars {
+            position: absolute !important;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0 !important;
+        }
+        .lb-card-star {
+            position: absolute;
+            transform-origin: center;
+        }
+        .lb-card-star-a {
+            top: 5px;
+            left: 44%;
+            width: 12px;
+            height: 12px;
+            animation: lbCardStarTwinkle 1.5s ease-in-out infinite;
+        }
+        .lb-card-star-b {
+            bottom: 6px;
+            left: 55%;
+            width: 10px;
+            height: 10px;
+            animation: lbCardStarTwinkle 1.85s ease-in-out 0.4s infinite;
+        }
+        .lb-card-star-c {
+            top: 7px;
+            right: 88px;
+            width: 13px;
+            height: 13px;
+            animation: lbCardStarTwinkle 1.65s ease-in-out 0.8s infinite;
+        }
+        .lb-card-star-d {
+            bottom: 5px;
+            right: 76px;
+            width: 9px;
+            height: 9px;
+            animation: lbCardStarTwinkle 1.95s ease-in-out 0.2s infinite;
+        }
+        .lb-card-star-e {
+            top: 50%;
+            left: 63%;
+            width: 11px;
+            height: 11px;
+            animation: lbCardStarTwinkle 1.7s ease-in-out 1.1s infinite;
+        }
+        .lb-card-top2 {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #FFEDD5 0%, #FED7AA 35%, #E7A977 75%, #D6925C 100%) !important;
+        }
+        .lb-card-top2::before {
+            content: "";
+            position: absolute;
+            top: -20%;
+            left: 0;
+            width: 34%;
+            height: 140%;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.34) 50%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+            animation: lbCardBronzeShimmer 4.5s ease-in-out infinite;
+            z-index: 0;
+        }
+        .lb-card-top2 > * {
+            position: relative;
+            z-index: 1;
+        }
+        .lb-card-top3 {
+            background: #D2B49C !important;
+        }
     </style>
 
     <style>
@@ -2558,11 +2777,11 @@
 
         function renderLeaderboardRowsHtml(rows) {
             const medal = (rank) => rank === 1
-                ? '<svg class="h-6 w-6 text-amber-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10l-1 8a4 4 0 0 1-8 0L7 3Zm-2 2H2v2a5 5 0 0 0 5 5V9a3 3 0 0 1-2-4Zm14 0h3v2a5 5 0 0 1-5 5V9a3 3 0 0 0 2-4ZM9 16h6v2H9zm-2 4h10v2H7z"/></svg>'
+                ? '<svg class="h-7 w-7 lb-top1-trophy" viewBox="0 0 36 36" fill="none" aria-hidden="true"><defs><linearGradient id="pubGoldBody" x1="6" y1="4" x2="30" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFBEB"/><stop offset="22%" stop-color="#FDE047"/><stop offset="55%" stop-color="#F59E0B"/><stop offset="85%" stop-color="#D97706"/><stop offset="100%" stop-color="#FACC15"/></linearGradient><linearGradient id="pubGoldBase" x1="10" y1="25" x2="26" y2="33" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDE047"/><stop offset="55%" stop-color="#D97706"/><stop offset="100%" stop-color="#92400E"/></linearGradient><clipPath id="pubCupClip"><path d="M10.5 6.5h15l-1.3 10.2a6.2 6.2 0 0 1-12.4 0L10.5 6.5Z"/></clipPath></defs><path d="M10.6 8.5H7.2a2.7 2.7 0 0 0-2.7 2.7v1.3a5.2 5.2 0 0 0 5.2 5.2h1.2" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#FBBF24"/><path d="M25.4 8.5h3.4a2.7 2.7 0 0 1 2.7 2.7v1.3a5.2 5.2 0 0 1-5.2 5.2h-1.2" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#FBBF24"/><path d="M15.8 22.3h4.4v3.4h-4.4z" fill="url(#pubGoldBase)" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/><rect x="11.2" y="25.7" width="13.6" height="3.3" rx="1.4" fill="url(#pubGoldBase)" stroke="#111827" stroke-width="1.8"/><rect x="9.2" y="29" width="17.6" height="3.5" rx="1.5" fill="#B45309" stroke="#111827" stroke-width="1.8"/><path d="M10.5 6.5h15l-1.3 10.2a6.2 6.2 0 0 1-12.4 0L10.5 6.5Z" fill="url(#pubGoldBody)" stroke="#111827" stroke-width="2" stroke-linejoin="round"/><g clip-path="url(#pubCupClip)"><rect class="lb-top1-sheen" x="8" y="4" width="6.5" height="22" fill="#FFFFFF" opacity="0.85"/></g><path d="M13 8.8c0 3.2.5 6.2 1.6 8.2" stroke="#FFFBEB" stroke-width="1.7" stroke-linecap="round" opacity="0.9"/><path d="M18 10.5l1.05 2.15 2.35.34-1.7 1.66.4 2.35L18 15.88l-2.1 1.12.4-2.35-1.7-1.66 2.35-.34L18 10.5Z" fill="#FFFBEB" stroke="#92400E" stroke-width="0.85" stroke-linejoin="round"/><path class="lb-top1-star-1" d="M5.2 2.2l.75 2.05L8 5l-2.05.75L5.2 7.8l-.75-2.05L2.4 5l2.05-.75L5.2 2.2Z" fill="#FEF08A" stroke="#D97706" stroke-width="0.6"/><path class="lb-top1-star-2" d="M30.8 2.4l.75 2.05L33.6 5.2l-2.05.75-.75 2.05-.75-2.05L28 5.2l2.05-.75.75-2.05Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="0.6"/><path class="lb-top1-star-3" d="M4.5 20.5l.55 1.45 1.45.55-1.45.55-.55 1.45-.55-1.45-1.45-.55 1.45-.55.55-1.45Z" fill="#FEF08A" stroke="#D97706" stroke-width="0.5"/><path class="lb-top1-star-4" d="M31.5 19.8l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6.6-1.6Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="0.5"/></svg>'
                 : rank === 2
-                ? '<svg class="h-6 w-6 text-gray-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10l-1 8a4 4 0 0 1-8 0L7 3ZM5 5H2v2a5 5 0 0 0 5 5V9a3 3 0 0 1-2-4Zm14 0h3v2a5 5 0 0 1-5 5V9a3 3 0 0 0 2-4ZM9 16h6v2H9zm-2 4h10v2H7z"/></svg>'
+                ? '<svg class="h-7 w-7 lb-top2-medal" viewBox="0 0 36 36" fill="none" aria-hidden="true"><defs><linearGradient id="pubBronzeDisc" x1="9" y1="12" x2="27" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDBA74"/><stop offset="38%" stop-color="#CD7F32"/><stop offset="78%" stop-color="#A0522D"/><stop offset="100%" stop-color="#D97706"/></linearGradient><linearGradient id="pubBronzeInner" x1="12" y1="15" x2="24" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#B45309"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient></defs><path d="M11 4.5h4.6l2.4 7.2-3.4 1.3L11 4.5Z" fill="#0284C7" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/><path d="M25 4.5h-4.6L18 11.7l3.4 1.3L25 4.5Z" fill="#0369A1" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/><rect x="15.3" y="10.8" width="5.4" height="3.2" rx="1.2" fill="#D97706" stroke="#111827" stroke-width="1.6"/><circle cx="18" cy="22.5" r="9.5" fill="url(#pubBronzeDisc)" stroke="#111827" stroke-width="2"/><circle cx="18" cy="22.5" r="6.7" fill="url(#pubBronzeInner)" stroke="#7C2D12" stroke-width="1.1"/><path d="M12.6 17.5a7.3 7.3 0 0 1 6.8-2.2" stroke="#FFEDD5" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/><path d="M18 18.2l1.15 2.35 2.6.38-1.88 1.83.44 2.59L18 24.12l-2.31 1.23.44-2.59-1.88-1.83 2.6-.38L18 18.2Z" fill="#FFEDD5" stroke="#7C2D12" stroke-width="0.85" stroke-linejoin="round"/><path class="lb-top2-star" d="M29.2 12.2l.55 1.45 1.45.55-1.45.55-.55 1.45-.55-1.45-1.45-.55 1.45-.55.55-1.45Z" fill="#FDE68A" stroke="#B45309" stroke-width="0.5"/></svg>'
                 : rank === 3
-                ? '<svg class="h-6 w-6 text-orange-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10l-1 8a4 4 0 0 1-8 0L7 3ZM5 5H2v2a5 5 0 0 0 5 5V9a3 3 0 0 1-2-4Zm14 0h3v2a5 5 0 0 1-5 5V9a3 3 0 0 0 2-4ZM9 16h6v2H9zm-2 4h10v2H7z"/></svg>'
+                ? '<svg class="h-7 w-7" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M11 4.5h4.6l2.4 7.2-3.4 1.3L11 4.5Z" fill="#78716C" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/><path d="M25 4.5h-4.6L18 11.7l3.4 1.3L25 4.5Z" fill="#57534E" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/><rect x="15.3" y="10.8" width="5.4" height="3.2" rx="1.2" fill="#6B3E26" stroke="#111827" stroke-width="1.6"/><circle cx="18" cy="22.5" r="9.5" fill="#7C4A2D" stroke="#111827" stroke-width="2"/><circle cx="18" cy="22.5" r="6.7" fill="#633820" stroke="#452312" stroke-width="1.2"/><path d="M18 18.2l1.15 2.35 2.6.38-1.88 1.83.44 2.59L18 24.12l-2.31 1.23.44-2.59-1.88-1.83 2.6-.38L18 18.2Z" fill="#A47148" stroke="#3E1F0F" stroke-width="0.9" stroke-linejoin="round"/></svg>'
                 : `<span class="text-sm font-extrabold text-ink">${rank}</span>`;
 
             return rows.map((row, index) => {
@@ -2570,13 +2789,15 @@
                 const name = safeText(row.username || row.full_name || row.payout_name || row.name || 'Pengguna');
                 const dana = safeText(row.dana_masked || maskLeaderboardDana(row.dana_no || row.dana_number || row.payout_number));
                 const totalWithdrawal = Number(row.total_withdrawal || row.total_amount || row.amount || 0);
-                const cardBg = rank === 1 ? 'bg-butter/60' : rank === 2 ? 'bg-cream' : 'bg-mintLight/60';
+                const cardBg = rank === 1 ? 'lb-card-top1' : rank === 2 ? 'lb-card-top2' : rank === 3 ? 'lb-card-top3' : 'bg-cream';
+                const cardStars = rank === 1 ? '<div class="lb-card-stars" aria-hidden="true"><svg class="lb-card-star lb-card-star-a" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1Z" fill="#FFFBEB" stroke="#B45309" stroke-width="0.9"/></svg><svg class="lb-card-star lb-card-star-b" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1Z" fill="#FFFFFF" stroke="#D97706" stroke-width="0.9"/></svg><svg class="lb-card-star lb-card-star-c" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1Z" fill="#FFFBEB" stroke="#B45309" stroke-width="0.9"/></svg><svg class="lb-card-star lb-card-star-d" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1Z" fill="#FFFFFF" stroke="#D97706" stroke-width="0.9"/></svg><svg class="lb-card-star lb-card-star-e" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1Z" fill="#FEF08A" stroke="#92400E" stroke-width="0.9"/></svg></div>' : '';
                 return `<div class="neo-card-sm ${cardBg} flex items-center gap-3 px-3.5 py-3">
+                    ${cardStars}
                     <div class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white border-2 border-ink">${medal(rank)}</div>
                     <div class="min-w-0 flex-1">
                         <div class="truncate text-xs font-extrabold text-ink">${name}</div>
                         <div class="mt-0.5 text-[11px] font-bold tracking-wider text-gray-600">${dana}</div>
-                        <div class="mt-0.5 text-xs font-extrabold text-mintDeep">Total penarikan: ${formatRupiah(totalWithdrawal)}</div>
+                        <div class="mt-0.5 text-xs font-extrabold text-emerald-900">Total penarikan: ${formatRupiah(totalWithdrawal)}</div>
                     </div>
                     <div class="neo-badge bg-white text-ink shrink-0">TOP ${rank}</div>
                 </div>`;
@@ -3287,24 +3508,26 @@ Tanggal: ${nowStr}`;
                 return;
             }
             const medal = (rank) => rank === 1
-                ? '<svg class="h-6 w-6 text-amber-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10l-1 8a4 4 0 0 1-8 0L7 3Zm-2 2H2v2a5 5 0 0 0 5 5V9a3 3 0 0 1-2-4Zm14 0h3v2a5 5 0 0 1-5 5V9a3 3 0 0 0 2-4ZM9 16h6v2H9zm-2 4h10v2H7z"/></svg>'
+                ? '<svg class="h-7 w-7 lb-top1-trophy" viewBox="0 0 36 36" fill="none" aria-hidden="true"><defs><linearGradient id="dashGoldBody" x1="6" y1="4" x2="30" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFBEB"/><stop offset="22%" stop-color="#FDE047"/><stop offset="55%" stop-color="#F59E0B"/><stop offset="85%" stop-color="#D97706"/><stop offset="100%" stop-color="#FACC15"/></linearGradient><linearGradient id="dashGoldBase" x1="10" y1="25" x2="26" y2="33" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDE047"/><stop offset="55%" stop-color="#D97706"/><stop offset="100%" stop-color="#92400E"/></linearGradient><clipPath id="dashCupClip"><path d="M10.5 6.5h15l-1.3 10.2a6.2 6.2 0 0 1-12.4 0L10.5 6.5Z"/></clipPath></defs><path d="M10.6 8.5H7.2a2.7 2.7 0 0 0-2.7 2.7v1.3a5.2 5.2 0 0 0 5.2 5.2h1.2" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#FBBF24"/><path d="M25.4 8.5h3.4a2.7 2.7 0 0 1 2.7 2.7v1.3a5.2 5.2 0 0 1-5.2 5.2h-1.2" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#FBBF24"/><path d="M15.8 22.3h4.4v3.4h-4.4z" fill="url(#dashGoldBase)" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/><rect x="11.2" y="25.7" width="13.6" height="3.3" rx="1.4" fill="url(#dashGoldBase)" stroke="#111827" stroke-width="1.8"/><rect x="9.2" y="29" width="17.6" height="3.5" rx="1.5" fill="#B45309" stroke="#111827" stroke-width="1.8"/><path d="M10.5 6.5h15l-1.3 10.2a6.2 6.2 0 0 1-12.4 0L10.5 6.5Z" fill="url(#dashGoldBody)" stroke="#111827" stroke-width="2" stroke-linejoin="round"/><g clip-path="url(#dashCupClip)"><rect class="lb-top1-sheen" x="8" y="4" width="6.5" height="22" fill="#FFFFFF" opacity="0.85"/></g><path d="M13 8.8c0 3.2.5 6.2 1.6 8.2" stroke="#FFFBEB" stroke-width="1.7" stroke-linecap="round" opacity="0.9"/><path d="M18 10.5l1.05 2.15 2.35.34-1.7 1.66.4 2.35L18 15.88l-2.1 1.12.4-2.35-1.7-1.66 2.35-.34L18 10.5Z" fill="#FFFBEB" stroke="#92400E" stroke-width="0.85" stroke-linejoin="round"/><path class="lb-top1-star-1" d="M5.2 2.2l.75 2.05L8 5l-2.05.75L5.2 7.8l-.75-2.05L2.4 5l2.05-.75L5.2 2.2Z" fill="#FEF08A" stroke="#D97706" stroke-width="0.6"/><path class="lb-top1-star-2" d="M30.8 2.4l.75 2.05L33.6 5.2l-2.05.75-.75 2.05-.75-2.05L28 5.2l2.05-.75.75-2.05Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="0.6"/><path class="lb-top1-star-3" d="M4.5 20.5l.55 1.45 1.45.55-1.45.55-.55 1.45-.55-1.45-1.45-.55 1.45-.55.55-1.45Z" fill="#FEF08A" stroke="#D97706" stroke-width="0.5"/><path class="lb-top1-star-4" d="M31.5 19.8l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6.6-1.6Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="0.5"/></svg>'
                 : rank === 2
-                ? '<svg class="h-6 w-6 text-gray-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10l-1 8a4 4 0 0 1-8 0L7 3ZM5 5H2v2a5 5 0 0 0 5 5V9a3 3 0 0 1-2-4Zm14 0h3v2a5 5 0 0 1-5 5V9a3 3 0 0 0 2-4ZM9 16h6v2H9zm-2 4h10v2H7z"/></svg>'
+                ? '<svg class="h-7 w-7 lb-top2-medal" viewBox="0 0 36 36" fill="none" aria-hidden="true"><defs><linearGradient id="dashBronzeDisc" x1="9" y1="12" x2="27" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDBA74"/><stop offset="38%" stop-color="#CD7F32"/><stop offset="78%" stop-color="#A0522D"/><stop offset="100%" stop-color="#D97706"/></linearGradient><linearGradient id="dashBronzeInner" x1="12" y1="15" x2="24" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#B45309"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient></defs><path d="M11 4.5h4.6l2.4 7.2-3.4 1.3L11 4.5Z" fill="#0284C7" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/><path d="M25 4.5h-4.6L18 11.7l3.4 1.3L25 4.5Z" fill="#0369A1" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/><rect x="15.3" y="10.8" width="5.4" height="3.2" rx="1.2" fill="#D97706" stroke="#111827" stroke-width="1.6"/><circle cx="18" cy="22.5" r="9.5" fill="url(#dashBronzeDisc)" stroke="#111827" stroke-width="2"/><circle cx="18" cy="22.5" r="6.7" fill="url(#dashBronzeInner)" stroke="#7C2D12" stroke-width="1.1"/><path d="M12.6 17.5a7.3 7.3 0 0 1 6.8-2.2" stroke="#FFEDD5" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/><path d="M18 18.2l1.15 2.35 2.6.38-1.88 1.83.44 2.59L18 24.12l-2.31 1.23.44-2.59-1.88-1.83 2.6-.38L18 18.2Z" fill="#FFEDD5" stroke="#7C2D12" stroke-width="0.85" stroke-linejoin="round"/><path class="lb-top2-star" d="M29.2 12.2l.55 1.45 1.45.55-1.45.55-.55 1.45-.55-1.45-1.45-.55 1.45-.55.55-1.45Z" fill="#FDE68A" stroke="#B45309" stroke-width="0.5"/></svg>'
                 : rank === 3
-                ? '<svg class="h-6 w-6 text-orange-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10l-1 8a4 4 0 0 1-8 0L7 3ZM5 5H2v2a5 5 0 0 0 5 5V9a3 3 0 0 1-2-4Zm14 0h3v2a5 5 0 0 1-5 5V9a3 3 0 0 0 2-4ZM9 16h6v2H9zm-2 4h10v2H7z"/></svg>'
+                ? '<svg class="h-7 w-7" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M11 4.5h4.6l2.4 7.2-3.4 1.3L11 4.5Z" fill="#78716C" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/><path d="M25 4.5h-4.6L18 11.7l3.4 1.3L25 4.5Z" fill="#57534E" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/><rect x="15.3" y="10.8" width="5.4" height="3.2" rx="1.2" fill="#6B3E26" stroke="#111827" stroke-width="1.6"/><circle cx="18" cy="22.5" r="9.5" fill="#7C4A2D" stroke="#111827" stroke-width="2"/><circle cx="18" cy="22.5" r="6.7" fill="#633820" stroke="#452312" stroke-width="1.2"/><path d="M18 18.2l1.15 2.35 2.6.38-1.88 1.83.44 2.59L18 24.12l-2.31 1.23.44-2.59-1.88-1.83 2.6-.38L18 18.2Z" fill="#A47148" stroke="#3E1F0F" stroke-width="0.9" stroke-linejoin="round"/></svg>'
                 : `<span class="text-sm font-extrabold text-ink">${rank}</span>`;
             list.innerHTML = rows.map((row, index) => {
                 const rank = Number(row.rank_no || row.position || row.rank || index + 1);
                 const name = safeText(row.username || row.full_name || 'Pengguna');
                 const dana = safeText(row.dana_masked || maskLeaderboardDana(row.dana_no || row.payout_number));
                 const totalWithdrawal = Number(row.total_withdrawal || row.total_amount || 0);
-                const cardBg = rank === 1 ? 'bg-butter/60' : rank === 2 ? 'bg-cream' : 'bg-mintLight/60';
+                const cardBg = rank === 1 ? 'lb-card-top1' : rank === 2 ? 'lb-card-top2' : rank === 3 ? 'lb-card-top3' : 'bg-cream';
+                const cardStars = rank === 1 ? '<div class="lb-card-stars" aria-hidden="true"><svg class="lb-card-star lb-card-star-a" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1Z" fill="#FFFBEB" stroke="#B45309" stroke-width="0.9"/></svg><svg class="lb-card-star lb-card-star-b" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1Z" fill="#FFFFFF" stroke="#D97706" stroke-width="0.9"/></svg><svg class="lb-card-star lb-card-star-c" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1Z" fill="#FFFBEB" stroke="#B45309" stroke-width="0.9"/></svg><svg class="lb-card-star lb-card-star-d" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1Z" fill="#FFFFFF" stroke="#D97706" stroke-width="0.9"/></svg><svg class="lb-card-star lb-card-star-e" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1Z" fill="#FEF08A" stroke="#92400E" stroke-width="0.9"/></svg></div>' : '';
                 return `<div class="neo-card-sm ${cardBg} flex items-center gap-3 px-3.5 py-3">
+                    ${cardStars}
                     <div class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white border-2 border-ink">${medal(rank)}</div>
                     <div class="min-w-0 flex-1">
                         <div class="truncate text-xs font-extrabold text-ink">${name}</div>
                         <div class="mt-0.5 text-[11px] font-bold tracking-wider text-gray-600">${dana}</div>
-                        <div class="mt-0.5 text-xs font-extrabold text-mintDeep">Total: ${formatRupiah(totalWithdrawal)}</div>
+                        <div class="mt-0.5 text-xs font-extrabold text-emerald-900">Total: ${formatRupiah(totalWithdrawal)}</div>
                     </div>
                     <div class="neo-badge bg-white text-ink shrink-0">TOP ${rank}</div>
                 </div>`;
