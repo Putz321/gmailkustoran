@@ -761,7 +761,7 @@
                             <span class="w-2 h-2 rounded-full bg-mintDeep"></span>
                             Selamat Datang di GmailKu
                         </span>
-                        <span id="landing-market-pill" class="neo-badge bg-butter text-ink">Memeriksa Status Market...</span>
+                        <span id="landing-market-pill" class="neo-badge bg-butter text-ink">Memeriksa Jadwal Market...</span>
                     </div>
 
                     <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-ink leading-[1.1]">
@@ -867,7 +867,7 @@
                     <div class="neo-card neo-card-hover p-6 bg-white space-y-3 reveal-item">
                         <div class="w-11 h-11 rounded-xl bg-butter border-2 border-ink shadow-[3px_3px_0_#111827] flex items-center justify-center font-display font-extrabold text-lg">02</div>
                         <h3 class="text-lg font-extrabold text-ink">Kirim Storan</h3>
-                        <p class="text-sm text-gray-600 font-medium">Masukkan daftar akun Gmail valid saat market berstatus Open dengan password sesuai peraturan di saluran.</p>
+                        <p class="text-sm text-gray-600 font-medium">Masukkan daftar akun Gmail valid pada jam operasional market (Senin–Jumat 06.00–17.00 WIB) dengan password sesuai peraturan di saluran.</p>
                     </div>
                     <div class="neo-card neo-card-hover p-6 bg-white space-y-3 reveal-item">
                         <div class="w-11 h-11 rounded-xl bg-skyPastel border-2 border-ink shadow-[3px_3px_0_#111827] flex items-center justify-center font-display font-extrabold text-lg">03</div>
@@ -974,7 +974,7 @@
                                     <span>Kapan jam operasional Market Storan dan Withdraw?</span>
                                     <span class="text-mintDeep font-black">+</span>
                                 </summary>
-                                <p class="mt-2 text-xs sm:text-sm text-gray-600 font-medium leading-relaxed">Status Market Storan (Open / Close) diatur langsung oleh Admin secara realtime. Layanan Withdraw dibuka setiap hari pukul 13.00–20.00 WIB dengan minimal penarikan Rp5.000.</p>
+                                <p class="mt-2 text-xs sm:text-sm text-gray-600 font-medium leading-relaxed">Market Storan buka Senin–Jumat pukul 06.00–17.00 WIB (Sabtu–Minggu tutup). Layanan Withdraw dibuka setiap hari pukul 13.00–20.00 WIB dengan minimal penarikan Rp5.000.</p>
                             </details>
                             <details class="neo-box-inner p-4">
                                 <summary class="font-extrabold text-sm cursor-pointer flex items-center justify-between list-none">
@@ -1433,14 +1433,16 @@
                         <p class="text-xs sm:text-sm font-semibold text-gray-600">Pastikan seluruh alamat Gmail valid, aktif, dan sesuai jumlah input.</p>
                     </div>
 
-                    <div id="market-closed-notice" class="hidden neo-card p-8 bg-rosePastel text-center" role="status" aria-live="polite">
-                        <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border-2 border-ink shadow-[3px_3px_0_#111827] font-extrabold text-rose-900 text-base sm:text-lg tracking-wide">
-                            <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>
-                            <span>Storan Closed</span>
-                        </span>
+                    <div id="market-closed-notice" class="hidden neo-card p-5 bg-rosePastel text-center space-y-2" role="status" aria-live="polite">
+                        <div class="w-12 h-12 mx-auto rounded-xl bg-white border-2 border-ink flex items-center justify-center">
+                            <svg class="w-6 h-6 text-rose-700" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                        </div>
+                        <h3 class="font-extrabold text-rose-900 text-lg">MARKET SEDANG TUTUP</h3>
+                        <p class="text-xs font-semibold text-rose-950 leading-relaxed">Market hanya buka Senin–Jumat pukul 06:00–17:00 WIB. Sabtu–Minggu tutup sepanjang hari.</p>
+                        <p id="market-closed-status" class="text-xs font-extrabold text-ink bg-white/70 inline-block px-3 py-1 rounded-full border border-ink">Market dibuka kembali Senin pukul 06:00 WIB.</p>
                     </div>
 
-                    <div id="storan-form-card" class="neo-card p-5 sm:p-6 bg-white space-y-4">
+                    <div class="neo-card p-5 sm:p-6 bg-white space-y-4">
                         <div>
                             <label for="storan-count" class="block text-xs font-extrabold text-ink uppercase mb-1.5">A. Jumlah Storan</label>
                             <input type="number" id="storan-count" class="neo-input" placeholder="Masukkan Angka (Minimal 1)" min="1" oninput="updateReceipt()">
@@ -1739,17 +1741,6 @@
                     </div>
 
                     <section class="neo-card p-5 bg-white space-y-4">
-                        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-gray-100 pb-3">
-                            <div>
-                                <h3 class="text-sm font-extrabold text-ink">Status Market Storan</h3>
-                                <p class="text-xs text-gray-500">Buka atau tutup Form Storan secara manual untuk semua pengguna.</p>
-                                <p id="admin-market-status-label" class="text-xs font-extrabold text-emerald-600 mt-1">● Status Market: OPEN</p>
-                            </div>
-                            <div class="flex gap-2">
-                                <button id="admin-market-open-btn" type="button" onclick="setMarketManualStatus(true)" class="neo-btn neo-btn-mint px-4 py-2 text-xs">Open</button>
-                                <button id="admin-market-close-btn" type="button" onclick="setMarketManualStatus(false)" class="neo-btn neo-btn-white px-4 py-2 text-xs">Close</button>
-                            </div>
-                        </div>
                         <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-gray-100 pb-3">
                             <div><h3 class="text-sm font-extrabold text-ink">Status Customer Service</h3><p class="text-xs text-gray-500">Atur apakah Admin GmailKu menerima chat.</p><p id="admin-cs-presence-label" class="text-xs font-extrabold text-gray-500 mt-1">Memeriksa status...</p></div>
                             <div class="flex gap-2"><button id="admin-cs-online-btn" type="button" onclick="setCsAdminManualStatus(true)" class="neo-btn neo-btn-mint px-4 py-2 text-xs">ON</button><button id="admin-cs-offline-btn" type="button" onclick="setCsAdminManualStatus(false)" class="neo-btn neo-btn-white px-4 py-2 text-xs">OFF</button></div>
@@ -2109,79 +2100,58 @@
             els.forEach(el => obs.observe(el));
         }
 
-        const MARKET_STATUS_STORAGE_KEY = 'gmailku_market_is_open_v1';
-        let marketManualIsOpen = (() => {
-            try {
-                const saved = localStorage.getItem(MARKET_STATUS_STORAGE_KEY);
-                if (saved === 'false' || saved === '0') return false;
-                if (saved === 'true' || saved === '1') return true;
-            } catch (_) {}
-            return true;
-        })();
-        let marketStatusRealtimeChannel = null;
-
-        function setLocalMarketOpenState(isOpen) {
-            marketManualIsOpen = Boolean(isOpen);
-            try {
-                localStorage.setItem(MARKET_STATUS_STORAGE_KEY, marketManualIsOpen ? 'true' : 'false');
-            } catch (_) {}
-            updateMarketSchedule();
-        }
-
         function isMarketOpenNow() {
-            return Boolean(marketManualIsOpen);
-        }
-
-        function updateAdminMarketControls(isOpen) {
-            const label = document.getElementById('admin-market-status-label');
-            const openBtn = document.getElementById('admin-market-open-btn');
-            const closeBtn = document.getElementById('admin-market-close-btn');
-            if (label) {
-                label.textContent = isOpen ? '● Status Market: OPEN' : '● Status Market: CLOSED (Storan Closed)';
-                label.className = 'text-xs font-extrabold mt-1 ' + (isOpen ? 'text-emerald-600' : 'text-rose-600');
-            }
-            if (openBtn) openBtn.className = 'neo-btn ' + (isOpen ? 'neo-btn-mint' : 'neo-btn-white') + ' px-4 py-2 text-xs';
-            if (closeBtn) closeBtn.className = 'neo-btn ' + (!isOpen ? 'neo-btn-rose' : 'neo-btn-white') + ' px-4 py-2 text-xs';
+            const parts = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Asia/Jakarta', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+            }).formatToParts(new Date());
+            const part = (type) => parts.find(item => item.type === type)?.value;
+            const weekday = part('weekday');
+            const minuteOfDay = Number(part('hour')) * 60 + Number(part('minute'));
+            return ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(weekday) && minuteOfDay >= 360 && minuteOfDay < 1020;
         }
 
         function updateMarketSchedule() {
             const notice = document.getElementById('market-closed-notice');
-            const formCard = document.getElementById('storan-form-card');
             const submitButton = document.getElementById('btn-submit-storan');
+            const parts = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Asia/Jakarta', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+            }).formatToParts(new Date());
+            const part = (type) => parts.find(item => item.type === type)?.value;
+            const weekday = part('weekday');
+            const minuteOfDay = Number(part('hour')) * 60 + Number(part('minute'));
             const isOpen = isMarketOpenNow();
 
             // Update Landing & Dashboard Status Pills
             const landingMarketPill = document.getElementById('landing-market-pill');
             if (landingMarketPill) {
-                landingMarketPill.textContent = isOpen ? 'Market OPEN' : 'Storan Closed';
+                landingMarketPill.textContent = isOpen ? 'Market BUKA (06.00–17.00 WIB)' : 'Market TUTUP';
                 landingMarketPill.className = `neo-badge ${isOpen ? 'bg-mintLight text-ink' : 'bg-rosePastel text-rose-900'}`;
             }
             const homeMarketPill = document.getElementById('home-market-status-pill');
-            if (homeMarketPill) homeMarketPill.textContent = `Market: ${isOpen ? 'OPEN' : 'CLOSED'}`;
+            if (homeMarketPill) homeMarketPill.textContent = `Market: ${isOpen ? 'BUKA' : 'TUTUP'}`;
             const sideMarketBadge = document.getElementById('sidebar-market-badge');
             if (sideMarketBadge) {
-                sideMarketBadge.textContent = isOpen ? 'OPEN' : 'CLOSED';
+                sideMarketBadge.textContent = isOpen ? 'BUKA' : 'TUTUP';
                 sideMarketBadge.className = `font-extrabold ${isOpen ? 'text-mintDeep' : 'text-rose-600'}`;
             }
 
-            updateAdminMarketControls(isOpen);
-
-            if (notice) notice.classList.toggle('hidden', isOpen);
-            if (formCard) formCard.classList.toggle('hidden', !isOpen);
-            if (submitButton) {
-                submitButton.disabled = !isOpen;
-                submitButton.style.opacity = isOpen ? '' : '0.45';
-                submitButton.style.cursor = isOpen ? '' : 'not-allowed';
+            if (!notice || !submitButton) return;
+            notice.classList.toggle('hidden', isOpen);
+            submitButton.disabled = !isOpen;
+            submitButton.style.opacity = isOpen ? '' : '0.45';
+            submitButton.style.cursor = isOpen ? '' : 'not-allowed';
+            const status = document.getElementById('market-closed-status');
+            if (status && !isOpen) {
+                status.textContent = weekday === 'Sat' || weekday === 'Sun'
+                    ? 'Market dibuka kembali Senin pukul 06:00 WIB.'
+                    : (minuteOfDay < 360
+                        ? 'Market dibuka hari ini pukul 06:00 WIB.'
+                        : 'Market dibuka kembali pada hari kerja berikutnya pukul 06:00 WIB.');
             }
         }
         updateMarketSchedule();
-        window.setInterval(() => { if (typeof syncMarketStatusFromServer === 'function') syncMarketStatusFromServer(); else updateMarketSchedule(); }, 15000);
-        document.addEventListener('visibilitychange', () => {
-            if (!document.hidden) {
-                if (typeof syncMarketStatusFromServer === 'function') syncMarketStatusFromServer();
-                else updateMarketSchedule();
-            }
-        });
+        window.setInterval(updateMarketSchedule, 15000);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) updateMarketSchedule(); });
 
         // JAM OPERASIONAL WITHDRAW: buka setiap hari pukul 13.00-20.00 WIB.
         function getJakartaClockParts() {
@@ -3149,8 +3119,6 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
             if (viewName === 'storan') {
-                updateMarketSchedule();
-                if (typeof syncMarketStatusFromServer === 'function') syncMarketStatusFromServer();
                 updateReceipt();
             } else if (viewName === 'riwayat') {
                 renderHistory();
@@ -3165,8 +3133,6 @@
             } else if (viewName === 'admin') {
                 loadAdminWithdrawals();
                 loadAdminCsPresenceControls();
-                updateAdminMarketControls(isMarketOpenNow());
-                if (typeof syncMarketStatusFromServer === 'function') syncMarketStatusFromServer();
             } else if (viewName === 'admin-cs') {
                 loadAdminCsConversations();
                 ensureAdminCsRealtime();
@@ -3194,7 +3160,7 @@
         async function handleSubmitStoran() {
             if (!isMarketOpenNow()) {
                 updateMarketSchedule();
-                showGameModal('STORAN CLOSED', 'Form storan sedang ditutup oleh admin.', 'error');
+                showGameModal('MARKET SEDANG TUTUP', 'Storan hanya dapat dikirim Senin–Jumat pukul 06:00–17:00 WIB.', 'error');
                 return;
             }
             const countVal = document.getElementById('storan-count').value;
@@ -3770,7 +3736,7 @@ Tanggal: ${dateText}`;
             await loadAdminWithdrawals();
             await loadMonthlyWithdrawalLeaderboard();
         }
-        // LIVE ACTIVITY: storan aktif 24 jam saat market Open,
+        // LIVE ACTIVITY: storan aktif 24 jam (ditampilkan pukul 06.00-17.00 WIB),
         // withdrawal aktif 30 hari. Data feed tidak memuat Gmail / nomor DANA.
         let liveActivityChannel = null;
         let liveActivityItems = [];
@@ -3779,8 +3745,16 @@ Tanggal: ${dateText}`;
         let liveActivityIndex = 0;
         let liveActivityLastFetch = 0;
 
+        function getWibParts(date = new Date()) {
+            const parts = new Intl.DateTimeFormat('en-GB', {
+                timeZone:'Asia/Jakarta', hour:'2-digit', minute:'2-digit', hourCycle:'h23'
+            }).formatToParts(date);
+            const values = Object.fromEntries(parts.map(p => [p.type,p.value]));
+            return { hour:Number(values.hour), minute:Number(values.minute) };
+        }
         function isStoranLiveWindow() {
-            return isMarketOpenNow();
+            const {hour} = getWibParts();
+            return hour >= 6 && hour < 17;
         }
         function liveActivityIsFresh(item, now = Date.now()) {
             const created = new Date(item.created_at).getTime();
@@ -4031,59 +4005,6 @@ Tanggal: ${dateText}`;
             if(error) { const label=document.getElementById('admin-cs-presence-label'); if(label) label.textContent='Gagal memuat status'; return; }
             updateAdminCsPresenceControls(data?.is_online===true);
         }
-        async function syncMarketStatusFromServer() {
-            if (!supabaseClient) return isMarketOpenNow();
-            try {
-                const { data: row2, error: err2 } = await supabaseClient
-                    .from('cs_admin_presence')
-                    .select('is_online')
-                    .eq('id', 2)
-                    .maybeSingle();
-                if (!err2 && row2 && typeof row2.is_online === 'boolean') {
-                    setLocalMarketOpenState(row2.is_online);
-                    return row2.is_online;
-                }
-            } catch (_) {}
-            updateMarketSchedule();
-            return isMarketOpenNow();
-        }
-
-        function ensureMarketStatusRealtime() {
-            if (!supabaseClient || marketStatusRealtimeChannel) return;
-            marketStatusRealtimeChannel = supabaseClient.channel('gmailku-market-status')
-                .on('postgres_changes', { event: '*', schema: 'public', table: 'cs_admin_presence', filter: 'id=eq.2' }, (payload) => {
-                    const nextVal = payload?.new?.is_online;
-                    if (typeof nextVal === 'boolean') {
-                        setLocalMarketOpenState(nextVal);
-                    }
-                })
-                .subscribe();
-        }
-
-        window.setMarketManualStatus = async function (openState) {
-            if (!currentUser?.isAdmin) return;
-            const nextOpen = Boolean(openState);
-            setLocalMarketOpenState(nextOpen);
-            if (supabaseClient) {
-                try {
-                    await supabaseClient
-                        .from('cs_admin_presence')
-                        .upsert(
-                            { id: 2, is_online: nextOpen, last_seen: new Date().toISOString(), updated_by: currentUser.id },
-                            { onConflict: 'id' }
-                        );
-                } catch (_) {}
-            }
-            showGameModal(
-                nextOpen ? 'MARKET DIBUKA' : 'STORAN CLOSED',
-                nextOpen ? 'Market sekarang berstatus Open dan Form Storan telah dibuka.' : 'Market sekarang berstatus Close. Form Storan otomatis ditutup dan menampilkan label Storan Closed.',
-                'success'
-            );
-        };
-
-        syncMarketStatusFromServer();
-        ensureMarketStatusRealtime();
-
         async function setCsAdminManualStatus(online) {
             if(!currentUser?.isAdmin) return;
             try { await setCsAdminPresence(online); await refreshCsAdminStatus(); showGameModal('STATUS DIPERBARUI',online?'Customer Service sekarang Online.':'Customer Service sekarang Offline.','success'); }
