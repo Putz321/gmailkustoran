@@ -493,6 +493,86 @@
             .neo-btn, .neo-card-hover { transition: none !important; }
         }
 
+    
+        /* Customer Service fullscreen + floating launcher */
+        #live-activity-container{position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:2147483645!important;min-height:0!important;background:#111827;display:none!important;}
+        body.gmailku-live-ready #live-activity-container:not(:empty){display:block!important;min-height:34px!important;}
+        #live-activity-container:empty{display:none!important;}
+        /* Keep the page clear during startup; reserve space only after startup completes. */
+        body{padding-top:0!important;}
+        body.gmailku-live-ready{padding-top:34px!important;}
+        .cs-floating-button{position:fixed!important;right:18px!important;bottom:calc(108px + env(safe-area-inset-bottom, 0px))!important;z-index:2147483640!important;width:58px;height:58px;border:2px solid #111827;border-radius:50%;background:#5CE6A0;color:#111827;box-shadow:3px 4px 0 #111827;display:flex;align-items:center;justify-content:center;transition:transform .18s ease,box-shadow .18s ease;}
+        .cs-floating-button.hidden{display:none!important;}
+        body>#cs-floating-button{position:fixed!important;transform:translateZ(0);isolation:isolate;}
+        .cs-floating-button:active{transform:translate(2px,2px);box-shadow:1px 2px 0 #111827;}
+        .cs-floating-button svg{width:27px;height:27px;}
+        .cs-floating-label{position:absolute;right:-2px;bottom:-5px;background:#111827;color:#fff;border-radius:999px;padding:2px 6px;font-size:9px;font-weight:900;letter-spacing:.04em;}
+        .cs-floating-badge{position:absolute;right:-4px;top:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#ef4444;color:#fff;border:2px solid #fff;font-size:10px;font-weight:900;line-height:15px;text-align:center;}
+        .cs-fullscreen{position:fixed!important;inset:0!important;z-index:90!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#fff!important;display:flex;flex-direction:column;overflow:hidden!important;gap:0!important;box-shadow:none!important;}
+        #view-cs.hidden{display:none!important;}
+        #view-cs:not(.hidden){display:flex!important;}
+        .cs-fullscreen-header{flex:0 0 auto;min-height:68px;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px;background:#fff;border-bottom:1px solid #e5e7eb;}
+        .cs-back-button{width:42px;height:42px;flex:0 0 42px;border:1px solid #e5e7eb;border-radius:14px;background:#fff;display:grid;place-items:center;color:#111827;}
+        .cs-back-button svg{width:21px;height:21px;}
+        .cs-header-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:#d1fae5;display:grid;place-items:center;color:#065f46;}
+        .cs-header-avatar svg{width:25px;height:25px;}
+        .cs-verified-mark{width:17px;height:17px;border-radius:50%;display:inline-grid;place-items:center;background:#2563eb;color:#fff;font-size:11px;font-weight:900;}
+        .cs-account-strip{flex:0 0 auto;display:flex;gap:20px;padding:8px 18px;background:#f9fafb;border-bottom:1px solid #eef0f2;}
+        .cs-account-strip span{display:flex;flex-direction:column;min-width:0;gap:1px;}
+        .cs-account-strip small{font-size:9px;color:#6b7280;font-weight:700;text-transform:uppercase;letter-spacing:.06em;}
+        .cs-account-strip b{font-size:11px;color:#111827;overflow-wrap:anywhere;}
+        .cs-fullscreen-messages{flex:1 1 auto;min-height:0;width:100%;overflow-y:auto;overscroll-behavior:contain;padding:18px 16px 22px;background:#f8fafc;display:flex;flex-direction:column;gap:12px;}
+        .cs-fullscreen-messages .cs-chat-bubble{max-width:min(84%,620px);padding:11px 14px;border-radius:17px;font-size:13px;line-height:1.55;overflow-wrap:anywhere;}
+        .cs-composer{flex:0 0 auto;display:flex;align-items:flex-end;gap:9px;padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 10px);background:#fff;border-top:1px solid #e5e7eb;}
+        .cs-composer-input{flex:1;min-width:0;max-height:120px;min-height:44px;resize:none;border:1px solid #d1d5db;border-radius:16px;padding:11px 13px;font:inherit;font-size:13px;outline:none;background:#f9fafb;color:#111827;}
+        .cs-composer-input:focus{border-color:#059669;box-shadow:0 0 0 3px rgba(5,150,105,.12);}
+        .cs-send-button{width:44px;height:44px;flex:0 0 44px;border:0;border-radius:15px;background:#059669;color:#fff;display:grid;place-items:center;}
+        .cs-send-button:disabled{opacity:.55;}
+        .cs-send-button svg{width:22px;height:22px;}
+        .cs-safety-note{flex:0 0 auto;text-align:center;font-size:9px;color:#9ca3af;background:#fff;padding:0 8px 6px;}
+        @media(min-width:1024px){.cs-floating-button{right:28px!important;bottom:28px!important;z-index:2147483000!important}.cs-fullscreen-messages{padding:24px max(24px,calc((100vw - 900px)/2));}.cs-composer{padding-left:max(18px,calc((100vw - 900px)/2));padding-right:max(18px,calc((100vw - 900px)/2));}}
+        body.cs-chat-open{overflow:hidden!important;}
+        #view-admin-cs{position:fixed!important;inset:64px 0 0!important;z-index:2147483000!important;width:100vw!important;height:calc(100dvh - 64px)!important;max-width:none!important;margin:0!important;padding:0!important;background:#e9edef!important;overflow:hidden!important;}
+        .cs-wa-shell{height:100%;width:100%;display:grid;grid-template-columns:minmax(280px,360px) 1fr;background:#fff;overflow:hidden;}
+        .cs-wa-sidebar{display:flex;flex-direction:column;min-width:0;border-right:1px solid #d1d7db;background:#fff;overflow:hidden;}
+        .cs-wa-top{height:62px;flex:0 0 62px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#f0f2f5;border-bottom:1px solid #e5e7eb;}
+        .cs-wa-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;}
+        .cs-wa-conversation{width:100%;display:flex;align-items:center;gap:12px;padding:13px 14px;text-align:left;border-bottom:1px solid #f0f2f5;background:#fff;}
+        .cs-wa-conversation.active,.cs-wa-conversation:hover{background:#f0f2f5;}
+        .cs-wa-avatar{width:46px;height:46px;flex:0 0 46px;border-radius:50%;display:grid;place-items:center;background:#d9fdd3;color:#176b4b;font-weight:900;font-size:16px;}
+        .cs-wa-chat{min-width:0;display:flex;flex-direction:column;height:100%;background:#efeae2;overflow:hidden;}
+        .cs-wa-chat-head{height:62px;flex:0 0 62px;display:flex;align-items:center;gap:10px;padding:0 16px;background:#f0f2f5;border-bottom:1px solid #e5e7eb;}
+        .cs-wa-messages{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px;display:flex;flex-direction:column;gap:8px;background-color:#efeae2;background-image:radial-gradient(rgba(0,0,0,.035) .7px,transparent .7px);background-size:12px 12px;}
+        .cs-wa-messages .cs-chat-bubble{max-width:min(82%,620px);padding:9px 12px;border-radius:10px;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.08);font-size:13px;line-height:1.5;overflow-wrap:anywhere;}
+        .cs-wa-messages .cs-chat-user{align-self:flex-end;background:#d9fdd3;}
+        .cs-wa-messages .cs-chat-admin{align-self:flex-start;background:#fff;}
+        .cs-wa-compose{flex:0 0 auto;display:flex;gap:9px;align-items:flex-end;padding:10px 14px;background:#f0f2f5;}
+        .cs-wa-compose textarea{flex:1;min-width:0;max-height:120px;resize:none;border:0;border-radius:22px;padding:12px 16px;background:#fff;outline:none;font-size:13px;}
+        .cs-wa-send{width:42px;height:42px;flex:0 0 42px;border:0;border-radius:50%;display:grid;place-items:center;background:#00a884;color:#fff;}
+        .cs-wa-mobile-back{display:none;}
+        @media(max-width:700px){.cs-wa-shell{grid-template-columns:1fr}.cs-wa-sidebar{display:flex}.cs-wa-chat{display:none}.cs-wa-shell.chat-selected .cs-wa-sidebar{display:none}.cs-wa-shell.chat-selected .cs-wa-chat{display:flex}.cs-wa-mobile-back{display:grid;width:34px;height:34px;place-items:center;border:0;border-radius:50%;background:transparent;color:#334155}.cs-wa-messages{padding:14px 10px}.cs-wa-compose{padding:8px}}
+        @media(min-width:1024px){.cs-floating-button{right:28px!important;bottom:28px!important;z-index:2147483640!important}}
+
+        /* Customer Service: clean full-screen chat; fixed profile/header and isolated scroll areas. */
+        #view-cs{inset:64px 0 0!important;height:calc(100dvh - 64px)!important;z-index:2147483635!important;background:#efeae2!important;}
+        .cs-user-wa-chat{height:100%;width:100%;}
+        .cs-user-wa-head{position:relative;z-index:2;min-height:68px;height:68px;flex:0 0 68px;background:#f0f2f5;padding:0 12px;box-shadow:0 1px 2px rgba(0,0,0,.06);}
+        .cs-user-back{width:36px;height:40px;flex:0 0 36px;display:grid;place-items:center;border:0;background:transparent;color:#334155;border-radius:50%;}
+        .cs-user-admin-avatar{background:#d9fdd3;}
+        .cs-user-chat-info{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;background:#f8fafc;border-bottom:1px solid #e5e7eb;font-size:10px;font-weight:700;color:#64748b;}
+        .cs-user-wa-messages{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 12px 20px;}
+        .cs-user-wa-messages .cs-chat-user{align-self:flex-end;background:#d9fdd3;}
+        .cs-user-wa-messages .cs-chat-admin{align-self:flex-start;background:#fff;}
+        .cs-user-wa-compose{position:relative;z-index:2;padding:9px 10px calc(env(safe-area-inset-bottom,0px) + 9px);background:#f0f2f5;}
+        .cs-user-wa-compose textarea{min-height:44px;max-height:110px;}
+        .cs-safety-note{padding:0 8px 5px;background:#f0f2f5;}
+        .cs-wa-back-top{display:flex;align-items:center;gap:5px;padding:8px 10px;border-radius:10px;background:#fff;color:#334155;font-size:11px;font-weight:800;}
+        #view-admin-cs{inset:64px 0 0!important;height:calc(100dvh - 64px)!important;z-index:2147483634!important;}
+        #view-admin-cs .cs-wa-top,#view-admin-cs .cs-wa-chat-head{position:relative;z-index:2;flex-shrink:0;}
+        body.cs-chat-open #mobile-bottom-nav{display:none!important;}
+        body.cs-chat-open>#cs-floating-button{display:none!important;}
+        #view-cs.hidden,#view-admin-cs.hidden{display:none!important;}
+
     </style>
 
     <style>
@@ -501,6 +581,36 @@
     </style>
     <!-- Motion libraries are loaded asynchronously after the page becomes interactive. -->
 
+
+    <style id="gmailku-cs-mobile-and-ad-fix">
+      /* Fix: user chat must remain visible on mobile (generic WhatsApp rule hid .cs-wa-chat). */
+      #view-cs .cs-user-wa-chat{display:flex!important;flex-direction:column!important;min-height:0!important;height:100%!important;width:100%!important;overflow:hidden!important;}
+      #view-cs .cs-user-wa-head{display:flex!important;flex:0 0 68px!important;}
+      #view-cs .cs-user-wa-messages{display:flex!important;flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;}
+      #view-cs .cs-user-wa-compose{display:flex!important;flex:0 0 auto!important;}
+      /* Place CS views directly below the fixed Live Notification, covering the profile toolbar. */
+      #view-cs{position:fixed!important;top:58px!important;left:0!important;right:0!important;bottom:0!important;inset:58px 0 0!important;width:100vw!important;height:calc(100dvh - 58px)!important;max-height:calc(100dvh - 58px)!important;z-index:2147483646!important;}
+      #view-admin-cs{position:fixed!important;top:58px!important;left:0!important;right:0!important;bottom:0!important;inset:58px 0 0!important;width:100vw!important;height:calc(100dvh - 58px)!important;max-height:calc(100dvh - 58px)!important;z-index:2147483646!important;background:#fff!important;}
+      /* The promo close control stays visible even when the promo artwork is tall or fails to load. */
+      #gmailku-daily-promo .promo-close{position:fixed!important;top:max(12px,env(safe-area-inset-top,12px))!important;right:14px!important;left:auto!important;z-index:2147483647!important;width:46px!important;height:46px!important;display:grid!important;place-items:center!important;border:3px solid #111827!important;border-radius:50%!important;background:#fb7185!important;color:#fff!important;font-size:27px!important;font-weight:900!important;line-height:1!important;box-shadow:3px 3px 0 #111827!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;}
+      #gmailku-daily-promo{z-index:2147483646!important;}
+      @media(max-width:700px){#view-cs .cs-user-wa-chat{display:flex!important;}#view-cs .cs-user-wa-messages{display:flex!important;}}
+
+      /* Tambahan Menu Titik Tiga CS & Kelola CS */
+      .cs-dots-wrap{position:relative;display:inline-flex;align-items:center;flex-shrink:0;}
+      .cs-dots-btn{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#334155;display:grid;place-items:center;cursor:pointer;transition:background .15s ease;}
+      .cs-dots-btn:hover,.cs-dots-btn:focus-visible{background:rgba(15,23,42,.08);outline:none;}
+      .cs-dots-dropdown{position:absolute;top:calc(100% + 6px);right:0;min-width:215px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 12px 28px rgba(15,23,42,.16);padding:6px;z-index:2147483647;display:flex;flex-direction:column;gap:2px;}
+      .cs-dots-dropdown.hidden{display:none!important;}
+      .cs-dots-item{width:100%;display:flex;align-items:center;gap:9px;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:#dc2626;font-size:12px;font-weight:800;text-align:left;cursor:pointer;transition:background .15s ease;}
+      .cs-dots-item:hover{background:#fef2f2;}
+      .cs-manage-select-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:#fef2f2;border-bottom:1px solid #fecaca;font-size:11px;font-weight:800;color:#991b1b;}
+      .cs-manage-select-bar.hidden{display:none!important;}
+      .cs-manage-check{width:17px;height:17px;accent-color:#dc2626;cursor:pointer;flex-shrink:0;}
+      .cs-wa-conversation.is-selected-for-delete{background:#fef2f2!important;}
+      #modal-confirm.cs-overlay-top,#game-modal.cs-overlay-top{z-index:2147483647!important;}
+      #toast-container{z-index:2147483647!important;top:calc(var(--gk-live-notification-height, 44px) + 12px)!important;}
+    </style>
 </head>
 <body class="bg-white text-ink antialiased selection:bg-mint selection:text-ink">
 
@@ -651,7 +761,7 @@
                             <span class="w-2 h-2 rounded-full bg-mintDeep"></span>
                             Selamat Datang di GmailKu
                         </span>
-                        <span id="landing-market-pill" class="neo-badge bg-butter text-ink">Memeriksa Jadwal Market...</span>
+                        <span id="landing-market-pill" class="neo-badge bg-butter text-ink">Memeriksa Status Market...</span>
                     </div>
 
                     <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-ink leading-[1.1]">
@@ -757,7 +867,7 @@
                     <div class="neo-card neo-card-hover p-6 bg-white space-y-3 reveal-item">
                         <div class="w-11 h-11 rounded-xl bg-butter border-2 border-ink shadow-[3px_3px_0_#111827] flex items-center justify-center font-display font-extrabold text-lg">02</div>
                         <h3 class="text-lg font-extrabold text-ink">Kirim Storan</h3>
-                        <p class="text-sm text-gray-600 font-medium">Masukkan daftar akun Gmail valid pada jam operasional market (Senin–Jumat 06.00–17.00 WIB) dengan password sesuai peraturan di saluran.</p>
+                        <p class="text-sm text-gray-600 font-medium">Masukkan daftar akun Gmail valid saat market berstatus Open dengan password sesuai peraturan di saluran.</p>
                     </div>
                     <div class="neo-card neo-card-hover p-6 bg-white space-y-3 reveal-item">
                         <div class="w-11 h-11 rounded-xl bg-skyPastel border-2 border-ink shadow-[3px_3px_0_#111827] flex items-center justify-center font-display font-extrabold text-lg">03</div>
@@ -864,7 +974,7 @@
                                     <span>Kapan jam operasional Market Storan dan Withdraw?</span>
                                     <span class="text-mintDeep font-black">+</span>
                                 </summary>
-                                <p class="mt-2 text-xs sm:text-sm text-gray-600 font-medium leading-relaxed">Market Storan buka Senin–Jumat pukul 06.00–17.00 WIB (Sabtu–Minggu tutup). Layanan Withdraw dibuka setiap hari pukul 13.00–20.00 WIB dengan minimal penarikan Rp5.000.</p>
+                                <p class="mt-2 text-xs sm:text-sm text-gray-600 font-medium leading-relaxed">Status Market Storan (Open / Close) diatur langsung oleh Admin secara realtime. Layanan Withdraw dibuka setiap hari pukul 13.00–20.00 WIB dengan minimal penarikan Rp5.000.</p>
                             </details>
                             <details class="neo-box-inner p-4">
                                 <summary class="font-extrabold text-sm cursor-pointer flex items-center justify-between list-none">
@@ -1168,7 +1278,7 @@
                     </button>
                     <button id="sidebar-btn-admin" type="button" data-side-nav="admin" onclick="openAdminPanel()" class="sidebar-nav-btn hidden bg-butter/50">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                        <span>Panel Admin</span>
+                        <span class="flex-1">Panel Admin</span><span id="admin-cs-unread-badge" class="hidden cs-unread-count">0</span>
                     </button>
                 </nav>
             </div>
@@ -1323,16 +1433,14 @@
                         <p class="text-xs sm:text-sm font-semibold text-gray-600">Pastikan seluruh alamat Gmail valid, aktif, dan sesuai jumlah input.</p>
                     </div>
 
-                    <div id="market-closed-notice" class="hidden neo-card p-5 bg-rosePastel text-center space-y-2" role="status" aria-live="polite">
-                        <div class="w-12 h-12 mx-auto rounded-xl bg-white border-2 border-ink flex items-center justify-center">
-                            <svg class="w-6 h-6 text-rose-700" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                        </div>
-                        <h3 class="font-extrabold text-rose-900 text-lg">MARKET SEDANG TUTUP</h3>
-                        <p class="text-xs font-semibold text-rose-950 leading-relaxed">Market hanya buka Senin–Jumat pukul 06:00–17:00 WIB. Sabtu–Minggu tutup sepanjang hari.</p>
-                        <p id="market-closed-status" class="text-xs font-extrabold text-ink bg-white/70 inline-block px-3 py-1 rounded-full border border-ink">Market dibuka kembali Senin pukul 06:00 WIB.</p>
+                    <div id="market-closed-notice" class="hidden neo-card p-8 bg-rosePastel text-center" role="status" aria-live="polite">
+                        <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border-2 border-ink shadow-[3px_3px_0_#111827] font-extrabold text-rose-900 text-base sm:text-lg tracking-wide">
+                            <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>
+                            <span>Storan Closed</span>
+                        </span>
                     </div>
 
-                    <div class="neo-card p-5 sm:p-6 bg-white space-y-4">
+                    <div id="storan-form-card" class="neo-card p-5 sm:p-6 bg-white space-y-4">
                         <div>
                             <label for="storan-count" class="block text-xs font-extrabold text-ink uppercase mb-1.5">A. Jumlah Storan</label>
                             <input type="number" id="storan-count" class="neo-input" placeholder="Masukkan Angka (Minimal 1)" min="1" oninput="updateReceipt()">
@@ -1472,6 +1580,11 @@
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                         </button>
 
+                        <button id="btn-open-admin-cs" type="button" onclick="openAdminCsManager()" class="neo-btn neo-btn-mint w-full py-3.5 px-5 justify-between text-sm hidden">
+                            <span class="flex items-center gap-2.5"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.5 8.5 0 01-12.7 7.4L3 20l1.2-4.1A8.5 8.5 0 1121 11.5z"/></svg><span>Kelola Customer Service</span></span>
+                            <span id="admin-cs-profile-badge" class="hidden cs-unread-count">0</span>
+                        </button>
+
                         <button type="button" onclick="handleLogout()" class="neo-btn neo-btn-rose w-full py-3.5 text-sm mt-2">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
                             <span>LOGOUT / KELUAR</span>
@@ -1553,6 +1666,66 @@
                 </div>
 
                 <!-- ========================================== -->
+                <!-- CUSTOMER SERVICE                           -->
+                <!-- ========================================== -->
+                <div id="view-cs" class="hidden cs-fullscreen cs-user-wa" role="dialog" aria-modal="true" aria-label="Customer Service GmailKu">
+                    <section class="cs-wa-chat cs-user-wa-chat">
+                        <header class="cs-wa-chat-head cs-user-wa-head">
+                            <button type="button" onclick="closeCustomerService()" class="cs-user-back" aria-label="Kembali">
+                                <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+                            </button>
+                            <div class="cs-wa-avatar cs-user-admin-avatar">G</div>
+                            <div class="min-w-0 flex-1"><div class="flex items-center gap-2"><h2 class="font-extrabold text-sm text-slate-800">Admin GmailKu</h2><span class="cs-verified-mark">✓</span></div><p id="cs-admin-status" class="text-[10px] font-bold text-slate-500">Memeriksa status...</p></div>
+                            <span class="text-[10px] font-extrabold text-emerald-700">CS RESMI</span>
+                            <div class="cs-dots-wrap" id="cs-user-dots-wrap">
+                                <button type="button" onclick="toggleCsUserMenu(event)" class="cs-dots-btn" aria-label="Menu opsi chat" aria-haspopup="true" aria-expanded="false" id="cs-user-dots-btn">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+                                </button>
+                                <div id="cs-user-dots-menu" class="cs-dots-dropdown hidden" role="menu">
+                                    <button type="button" role="menuitem" onclick="deleteAllUserCsChatHistory()" class="cs-dots-item">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m2 0v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6h12z"/></svg>
+                                        <span>Hapus Semua Riwayat Chat</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </header>
+                        <div class="cs-user-chat-info"><span id="cs-current-user-name">-</span><span>•</span><span>DANA <b id="cs-current-user-dana">-</b></span></div>
+                        <div id="cs-chat-messages" class="cs-wa-messages cs-user-wa-messages" aria-live="polite"><p class="text-center text-xs text-gray-500 py-8">Menghubungkan ke Admin GmailKu...</p></div>
+                        <form onsubmit="sendCustomerMessage(event)" class="cs-wa-compose cs-user-wa-compose">
+                            <textarea id="cs-message-input" rows="1" maxlength="2000" placeholder="Ketik pesan kepada Admin..." required></textarea>
+                            <button id="cs-send-button" type="submit" class="cs-wa-send" aria-label="Kirim pesan"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+                        </form>
+                        <p class="cs-safety-note">Jangan kirim password atau kode OTP melalui chat.</p>
+                    </section>
+                </div>
+
+                <!-- ADMIN CUSTOMER SERVICE MANAGER: WHATSAPP-STYLE INBOX -->
+                <div id="view-admin-cs" class="hidden" aria-label="Kelola Customer Service">
+                    <div id="cs-wa-shell" class="cs-wa-shell">
+                        <aside class="cs-wa-sidebar">
+                            <div class="cs-wa-top"><div class="flex items-center gap-3"><div class="cs-wa-avatar">G</div><div><div class="font-extrabold text-sm text-slate-800">Customer Service</div><div class="text-[10px] text-slate-500">GmailKu Admin</div></div></div><div class="flex items-center gap-1.5"><button type="button" onclick="navigateTo('profil')" class="cs-wa-back-top" aria-label="Kembali ke Profil"><span aria-hidden="true">←</span><span>Kembali</span></button><div class="cs-dots-wrap" id="cs-admin-dots-wrap"><button type="button" onclick="toggleCsAdminMenu(event)" class="cs-dots-btn" aria-label="Menu kelola chat" aria-haspopup="true" aria-expanded="false" id="cs-admin-dots-btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button><div id="cs-admin-dots-menu" class="cs-dots-dropdown hidden" role="menu"><button type="button" role="menuitem" onclick="enterAdminCsDeleteMode()" class="cs-dots-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m2 0v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6h12z"/></svg><span>Hapus Chat</span></button></div></div></div></div>
+                            <div id="cs-manage-select-bar" class="cs-manage-select-bar hidden">
+                                <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                                    <input type="checkbox" id="cs-manage-select-all" class="cs-manage-check" onchange="toggleSelectAllAdminCsChats(this.checked)">
+                                    <span>Pilih Semua (<span id="cs-manage-selected-count">0</span>)</span>
+                                </label>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="deleteSelectedAdminCsChats()" id="cs-manage-delete-selected-btn" class="px-2.5 py-1.5 rounded-lg bg-rose-600 text-white text-[11px] font-extrabold disabled:opacity-40" disabled>Hapus</button>
+                                    <button type="button" onclick="exitAdminCsDeleteMode()" class="px-2.5 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 text-[11px] font-extrabold">Batal</button>
+                                </div>
+                            </div>
+                            <div class="p-3 border-b border-slate-100"><input id="cs-manage-search" type="search" oninput="filterCsManagerConversations()" placeholder="Cari nama atau nomor DANA" class="w-full rounded-full bg-slate-100 px-4 py-3 text-xs outline-none"></div>
+                            <div id="cs-manage-conversation-list" class="cs-wa-list"><div class="p-5 text-xs text-slate-500">Memuat percakapan...</div></div>
+                        </aside>
+                        <section class="cs-wa-chat">
+                            <div class="cs-wa-chat-head"><button type="button" class="cs-wa-mobile-back" onclick="showCsManagerList()" aria-label="Kembali ke daftar">←</button><div class="cs-wa-avatar">G</div><div class="min-w-0 flex-1"><div id="cs-manage-chat-user" class="font-extrabold text-sm text-slate-800 truncate">Pilih percakapan</div><div id="cs-manage-chat-subtitle" class="text-[10px] text-slate-500">Pesan pengguna akan muncul di sini</div></div><div class="cs-dots-wrap" id="cs-admin-chat-dots-wrap"><button type="button" onclick="toggleCsAdminChatMenu(event)" class="cs-dots-btn" aria-label="Menu opsi percakapan" aria-haspopup="true" aria-expanded="false" id="cs-admin-chat-dots-btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button><div id="cs-admin-chat-dots-menu" class="cs-dots-dropdown hidden" role="menu"><button type="button" role="menuitem" onclick="openAdminCsSelectModeFromChat()" class="cs-dots-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m2 0v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6h12z"/></svg><span>Hapus Chat</span></button></div></div></div>
+                            <div id="cs-manage-chat-messages" class="cs-wa-messages"><div class="m-auto text-center text-xs text-slate-500 bg-white/80 rounded-xl px-5 py-4">Pilih user untuk mulai membalas pesan.</div></div>
+                            <form onsubmit="sendAdminCsMessage(event)" class="cs-wa-compose"><textarea id="cs-manage-reply-input" rows="1" maxlength="2000" placeholder="Ketik pesan" required></textarea><button type="submit" class="cs-wa-send" aria-label="Kirim pesan"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></form>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
                 <!-- VIEW 7: PANEL ADMIN                        -->
                 <!-- ========================================== -->
                 <div id="view-admin" class="hidden space-y-6 max-w-5xl mx-auto view-enter">
@@ -1565,6 +1738,24 @@
                         <button type="button" onclick="navigateTo('profil')" class="neo-btn neo-btn-white px-4 py-2 text-xs">Kembali ke Profil</button>
                     </div>
 
+                    <section class="neo-card p-5 bg-white space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-gray-100 pb-3">
+                            <div>
+                                <h3 class="text-sm font-extrabold text-ink">Status Market Storan</h3>
+                                <p class="text-xs text-gray-500">Buka atau tutup Form Storan secara manual untuk semua pengguna.</p>
+                                <p id="admin-market-status-label" class="text-xs font-extrabold text-emerald-600 mt-1">● Status Market: OPEN</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button id="admin-market-open-btn" type="button" onclick="setMarketManualStatus(true)" class="neo-btn neo-btn-mint px-4 py-2 text-xs">Open</button>
+                                <button id="admin-market-close-btn" type="button" onclick="setMarketManualStatus(false)" class="neo-btn neo-btn-white px-4 py-2 text-xs">Close</button>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-gray-100 pb-3">
+                            <div><h3 class="text-sm font-extrabold text-ink">Status Customer Service</h3><p class="text-xs text-gray-500">Atur apakah Admin GmailKu menerima chat.</p><p id="admin-cs-presence-label" class="text-xs font-extrabold text-gray-500 mt-1">Memeriksa status...</p></div>
+                            <div class="flex gap-2"><button id="admin-cs-online-btn" type="button" onclick="setCsAdminManualStatus(true)" class="neo-btn neo-btn-mint px-4 py-2 text-xs">ON</button><button id="admin-cs-offline-btn" type="button" onclick="setCsAdminManualStatus(false)" class="neo-btn neo-btn-white px-4 py-2 text-xs">OFF</button></div>
+                        </div>
+                        <button type="button" onclick="openAdminCsManager()" class="neo-btn neo-btn-mint w-full py-3 text-xs">KELOLA CHAT CUSTOMER SERVICE</button>
+                    </section>
                     <div class="grid lg:grid-cols-2 gap-5">
                         <!-- Cari & Ban User -->
                         <div class="neo-card p-5 bg-white space-y-3">
@@ -1623,8 +1814,15 @@
             </main>
         </div>
 
+        <!-- FLOATING CUSTOMER SERVICE BUTTON (ditampilkan di semua menu kecuali Storan) -->
+        <button id="cs-floating-button" type="button" onclick="openCustomerService()" class="cs-floating-button hidden" aria-label="Buka Customer Service" title="Customer Service">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 13v-2a8 8 0 0116 0v2M4 13a2 2 0 002 2h1v-5H6a2 2 0 00-2 2zm16 0a2 2 0 01-2 2h-1v-5h1a3 3 0 012 2zM9 19h4a3 3 0 003-3"/></svg>
+            <span class="cs-floating-label">CS</span>
+            <span id="cs-floating-unread-badge" class="cs-floating-badge hidden">0</span>
+        </button>
+
         <!-- MOBILE BOTTOM NAVIGATION BAR -->
-        <nav class="lg:hidden fixed bottom-3 left-3 right-3 bg-white border-[2.5px] border-ink rounded-2xl shadow-[4px_4px_0_#111827] p-1.5 z-40">
+        <nav id="mobile-bottom-nav" class="lg:hidden fixed bottom-3 left-3 right-3 bg-white border-[2.5px] border-ink rounded-2xl shadow-[4px_4px_0_#111827] p-1.5 z-40">
             <div class="grid grid-cols-4 gap-1.5">
                 <button id="nav-home" type="button" onclick="navigateTo('home')" class="btn-nav nav-active flex flex-col items-center justify-center">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
@@ -1911,58 +2109,79 @@
             els.forEach(el => obs.observe(el));
         }
 
+        const MARKET_STATUS_STORAGE_KEY = 'gmailku_market_is_open_v1';
+        let marketManualIsOpen = (() => {
+            try {
+                const saved = localStorage.getItem(MARKET_STATUS_STORAGE_KEY);
+                if (saved === 'false' || saved === '0') return false;
+                if (saved === 'true' || saved === '1') return true;
+            } catch (_) {}
+            return true;
+        })();
+        let marketStatusRealtimeChannel = null;
+
+        function setLocalMarketOpenState(isOpen) {
+            marketManualIsOpen = Boolean(isOpen);
+            try {
+                localStorage.setItem(MARKET_STATUS_STORAGE_KEY, marketManualIsOpen ? 'true' : 'false');
+            } catch (_) {}
+            updateMarketSchedule();
+        }
+
         function isMarketOpenNow() {
-            const parts = new Intl.DateTimeFormat('en-GB', {
-                timeZone: 'Asia/Jakarta', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-            }).formatToParts(new Date());
-            const part = (type) => parts.find(item => item.type === type)?.value;
-            const weekday = part('weekday');
-            const minuteOfDay = Number(part('hour')) * 60 + Number(part('minute'));
-            return ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(weekday) && minuteOfDay >= 360 && minuteOfDay < 1020;
+            return Boolean(marketManualIsOpen);
+        }
+
+        function updateAdminMarketControls(isOpen) {
+            const label = document.getElementById('admin-market-status-label');
+            const openBtn = document.getElementById('admin-market-open-btn');
+            const closeBtn = document.getElementById('admin-market-close-btn');
+            if (label) {
+                label.textContent = isOpen ? '● Status Market: OPEN' : '● Status Market: CLOSED (Storan Closed)';
+                label.className = 'text-xs font-extrabold mt-1 ' + (isOpen ? 'text-emerald-600' : 'text-rose-600');
+            }
+            if (openBtn) openBtn.className = 'neo-btn ' + (isOpen ? 'neo-btn-mint' : 'neo-btn-white') + ' px-4 py-2 text-xs';
+            if (closeBtn) closeBtn.className = 'neo-btn ' + (!isOpen ? 'neo-btn-rose' : 'neo-btn-white') + ' px-4 py-2 text-xs';
         }
 
         function updateMarketSchedule() {
             const notice = document.getElementById('market-closed-notice');
+            const formCard = document.getElementById('storan-form-card');
             const submitButton = document.getElementById('btn-submit-storan');
-            const parts = new Intl.DateTimeFormat('en-GB', {
-                timeZone: 'Asia/Jakarta', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-            }).formatToParts(new Date());
-            const part = (type) => parts.find(item => item.type === type)?.value;
-            const weekday = part('weekday');
-            const minuteOfDay = Number(part('hour')) * 60 + Number(part('minute'));
             const isOpen = isMarketOpenNow();
 
             // Update Landing & Dashboard Status Pills
             const landingMarketPill = document.getElementById('landing-market-pill');
             if (landingMarketPill) {
-                landingMarketPill.textContent = isOpen ? 'Market BUKA (06.00–17.00 WIB)' : 'Market TUTUP';
+                landingMarketPill.textContent = isOpen ? 'Market OPEN' : 'Storan Closed';
                 landingMarketPill.className = `neo-badge ${isOpen ? 'bg-mintLight text-ink' : 'bg-rosePastel text-rose-900'}`;
             }
             const homeMarketPill = document.getElementById('home-market-status-pill');
-            if (homeMarketPill) homeMarketPill.textContent = `Market: ${isOpen ? 'BUKA' : 'TUTUP'}`;
+            if (homeMarketPill) homeMarketPill.textContent = `Market: ${isOpen ? 'OPEN' : 'CLOSED'}`;
             const sideMarketBadge = document.getElementById('sidebar-market-badge');
             if (sideMarketBadge) {
-                sideMarketBadge.textContent = isOpen ? 'BUKA' : 'TUTUP';
+                sideMarketBadge.textContent = isOpen ? 'OPEN' : 'CLOSED';
                 sideMarketBadge.className = `font-extrabold ${isOpen ? 'text-mintDeep' : 'text-rose-600'}`;
             }
 
-            if (!notice || !submitButton) return;
-            notice.classList.toggle('hidden', isOpen);
-            submitButton.disabled = !isOpen;
-            submitButton.style.opacity = isOpen ? '' : '0.45';
-            submitButton.style.cursor = isOpen ? '' : 'not-allowed';
-            const status = document.getElementById('market-closed-status');
-            if (status && !isOpen) {
-                status.textContent = weekday === 'Sat' || weekday === 'Sun'
-                    ? 'Market dibuka kembali Senin pukul 06:00 WIB.'
-                    : (minuteOfDay < 360
-                        ? 'Market dibuka hari ini pukul 06:00 WIB.'
-                        : 'Market dibuka kembali pada hari kerja berikutnya pukul 06:00 WIB.');
+            updateAdminMarketControls(isOpen);
+
+            if (notice) notice.classList.toggle('hidden', isOpen);
+            if (formCard) formCard.classList.toggle('hidden', !isOpen);
+            if (submitButton) {
+                submitButton.disabled = !isOpen;
+                submitButton.style.opacity = isOpen ? '' : '0.45';
+                submitButton.style.cursor = isOpen ? '' : 'not-allowed';
             }
         }
         updateMarketSchedule();
-        window.setInterval(updateMarketSchedule, 15000);
-        document.addEventListener('visibilitychange', () => { if (!document.hidden) updateMarketSchedule(); });
+        window.setInterval(() => { if (typeof syncMarketStatusFromServer === 'function') syncMarketStatusFromServer(); else updateMarketSchedule(); }, 15000);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                if (typeof syncMarketStatusFromServer === 'function') syncMarketStatusFromServer();
+                else updateMarketSchedule();
+            }
+        });
 
         // JAM OPERASIONAL WITHDRAW: buka setiap hari pukul 13.00-20.00 WIB.
         function getJakartaClockParts() {
@@ -2515,7 +2734,10 @@
             const bar = document.getElementById('loading-bar');
             if (bar) bar.style.width = '100%';
             if (screen) screen.classList.add('hidden');
+            document.body.classList.add('gmailku-live-ready');
             window.dispatchEvent(new Event('gmailku:app-ready'));
+            // Load the public activity feed after the loading screen is gone.
+            try { ensureLiveActivityRealtime(); } catch (error) { console.warn('Live activity belum dapat dimulai:', error); }
             try {
                 const result = checkUserSession();
                 if (result && typeof result.catch === 'function') {
@@ -2722,11 +2944,13 @@
             if (currentUser) {
                 armAuthenticatedViewLock();
                 ensureBanRealtimeSubscription();
+                if (currentUser.isAdmin) { startCsAdminPresence(); ensureAdminCsRealtime(); }
             }
             ['screen-landing', 'screen-login', 'screen-signup', 'screen-otp'].forEach(id => {
                 document.getElementById(id)?.classList.add('hidden');
             });
             document.getElementById('app-content').classList.remove('hidden');
+            document.getElementById('cs-floating-button')?.classList.remove('hidden');
 
             updateHeaderInfo();
             navigateTo('home');
@@ -2811,6 +3035,13 @@
         }
 
         async function handleLogout() {
+            document.body.classList.remove('cs-chat-open');
+            document.getElementById('cs-floating-button')?.classList.add('hidden');
+            if (currentUser?.isAdmin) { clearInterval(csPresenceTimer); }
+            clearInterval(csPresenceCheckTimer);
+            if (csUserRealtimeChannel) { await supabaseClient.removeChannel(csUserRealtimeChannel).catch(()=>{}); csUserRealtimeChannel=null; }
+            if (csAdminInboxChannel) { await supabaseClient.removeChannel(csAdminInboxChannel).catch(()=>{}); csAdminInboxChannel=null; }
+            if (csAdminChatChannel) { await supabaseClient.removeChannel(csAdminChatChannel).catch(()=>{}); csAdminChatChannel=null; }
             if (walletRealtimeChannel) { await supabaseClient.removeChannel(walletRealtimeChannel); walletRealtimeChannel=null; }
             if (liveActivityChannel) { await supabaseClient.removeChannel(liveActivityChannel); liveActivityChannel=null; }
             if (banRealtimeChannel) {
@@ -2853,9 +3084,15 @@
             document.getElementById('profile-username-display').innerText = currentUser.username;
             setCopyableDanaNumber('profile-dana-no', currentUser.danaNo);
             document.getElementById('profile-dana-name').innerText = currentUser.danaName;
+            const csName = document.getElementById('cs-current-user-name');
+            const csDana = document.getElementById('cs-current-user-dana');
+            if (csName) csName.textContent = currentUser.fullName || '-';
+            if (csDana) csDana.textContent = currentUser.danaNo || '-';
 
             const adminButton = document.getElementById('btn-open-admin');
             if (adminButton) adminButton.classList.toggle('hidden', !currentUser.isAdmin);
+            const adminCsButton = document.getElementById('btn-open-admin-cs');
+            if (adminCsButton) adminCsButton.classList.toggle('hidden', !currentUser.isAdmin);
             const sideAdminBtn = document.getElementById('sidebar-btn-admin');
             if (sideAdminBtn) sideAdminBtn.classList.toggle('hidden', !currentUser.isAdmin);
 
@@ -2879,11 +3116,15 @@
         }
 
         function navigateTo(viewName) {
-            ['home', 'storan', 'riwayat', 'profil', 'admin', 'wallet', 'mail'].forEach(v => {
+            const csLauncher = document.getElementById('cs-floating-button');
+            const isCsOpen = viewName === 'cs' || viewName === 'admin-cs';
+            document.body.classList.toggle('cs-chat-open', isCsOpen);
+            if (csLauncher) csLauncher.classList.toggle('hidden', viewName === 'storan' || isCsOpen || !currentUser);
+            ['home', 'storan', 'riwayat', 'profil', 'admin', 'admin-cs', 'wallet', 'mail', 'cs'].forEach(v => {
                 document.getElementById(`view-${v}`)?.classList.add('hidden');
             });
 
-            if (viewName === 'admin' && !currentUser?.isAdmin) {
+            if ((viewName === 'admin' || viewName === 'admin-cs') && !currentUser?.isAdmin) {
                 showGameModal('AKSES DITOLAK','Panel ini hanya dapat dibuka oleh admin.','error');
                 viewName = 'profil';
             }
@@ -2908,6 +3149,8 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
             if (viewName === 'storan') {
+                updateMarketSchedule();
+                if (typeof syncMarketStatusFromServer === 'function') syncMarketStatusFromServer();
                 updateReceipt();
             } else if (viewName === 'riwayat') {
                 renderHistory();
@@ -2921,6 +3164,17 @@
                 loadUserMail();
             } else if (viewName === 'admin') {
                 loadAdminWithdrawals();
+                loadAdminCsPresenceControls();
+                updateAdminMarketControls(isMarketOpenNow());
+                if (typeof syncMarketStatusFromServer === 'function') syncMarketStatusFromServer();
+            } else if (viewName === 'admin-cs') {
+                loadAdminCsConversations();
+                ensureAdminCsRealtime();
+            } else if (viewName === 'cs') {
+                loadCustomerChat();
+                refreshCsAdminStatus();
+                clearInterval(csPresenceCheckTimer);
+                csPresenceCheckTimer=setInterval(()=>{ if(!document.getElementById('view-cs')?.classList.contains('hidden')) refreshCsAdminStatus(); },20000);
             }
         }
 
@@ -2940,7 +3194,7 @@
         async function handleSubmitStoran() {
             if (!isMarketOpenNow()) {
                 updateMarketSchedule();
-                showGameModal('MARKET SEDANG TUTUP', 'Storan hanya dapat dikirim Senin–Jumat pukul 06:00–17:00 WIB.', 'error');
+                showGameModal('STORAN CLOSED', 'Form storan sedang ditutup oleh admin.', 'error');
                 return;
             }
             const countVal = document.getElementById('storan-count').value;
@@ -3516,7 +3770,7 @@ Tanggal: ${dateText}`;
             await loadAdminWithdrawals();
             await loadMonthlyWithdrawalLeaderboard();
         }
-        // LIVE ACTIVITY: storan aktif 24 jam (ditampilkan pukul 06.00-17.00 WIB),
+        // LIVE ACTIVITY: storan aktif 24 jam saat market Open,
         // withdrawal aktif 30 hari. Data feed tidak memuat Gmail / nomor DANA.
         let liveActivityChannel = null;
         let liveActivityItems = [];
@@ -3525,16 +3779,8 @@ Tanggal: ${dateText}`;
         let liveActivityIndex = 0;
         let liveActivityLastFetch = 0;
 
-        function getWibParts(date = new Date()) {
-            const parts = new Intl.DateTimeFormat('en-GB', {
-                timeZone:'Asia/Jakarta', hour:'2-digit', minute:'2-digit', hourCycle:'h23'
-            }).formatToParts(date);
-            const values = Object.fromEntries(parts.map(p => [p.type,p.value]));
-            return { hour:Number(values.hour), minute:Number(values.minute) };
-        }
         function isStoranLiveWindow() {
-            const {hour} = getWibParts();
-            return hour >= 6 && hour < 17;
+            return isMarketOpenNow();
         }
         function liveActivityIsFresh(item, now = Date.now()) {
             const created = new Date(item.created_at).getTime();
@@ -3555,7 +3801,10 @@ Tanggal: ${dateText}`;
             const host = document.getElementById('live-activity-container');
             if (!host) return;
             const items = eligibleLiveActivityItems();
-            if (!items.length) { host.innerHTML = ''; return; }
+            if (!items.length) {
+                host.innerHTML = '<div class="live-activity-bar" role="status"><span class="live-activity-label">LIVE</span><div class="live-activity-viewport"><div class="live-activity-track"><span>Aktivitas terbaru GmailKu akan tampil di sini</span><span aria-hidden="true">Aktivitas terbaru GmailKu akan tampil di sini</span></div></div></div>';
+                return;
+            }
             const messages = items.map(liveActivityMessage);
             const content = messages.join('　　 • 　　 ');
             host.innerHTML = `<div class="live-activity-bar" role="status"><span class="live-activity-label">LIVE</span><div class="live-activity-viewport"><div class="live-activity-track"><span class="live-activity-copy-a"></span><span class="live-activity-copy-b" aria-hidden="true"></span></div></div></div>`;
@@ -3569,7 +3818,7 @@ Tanggal: ${dateText}`;
             renderLiveActivity(eligibleLiveActivityItems()[0] || null);
         }
         async function loadLiveActivity(showLatest = false) {
-            if (!currentUser?.id || !supabaseClient || currentUser.isDemo) return;
+            if (!supabaseClient) return;
             const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
             const {data,error} = await supabaseClient.from('live_activity_notifications')
                 .select('id,activity_type,amount,item_count,created_at')
@@ -3594,13 +3843,15 @@ Tanggal: ${dateText}`;
             if (liveActivityIsFresh(item)) renderLiveActivity(item);
         }
         function ensureLiveActivityRealtime() {
-            if (!currentUser?.id || !supabaseClient || currentUser.isDemo) return;
+            if (!supabaseClient) return;
+            // Idempotent: safe to call from startup and again after login.
+            renderLiveActivity(null); // Render a stable LIVE bar immediately; feed data replaces its text.
             loadLiveActivity(true);
             if (!liveActivityRotateTimer) liveActivityRotateTimer = setInterval(async () => {
-                if (document.hidden) return;
-                if (Date.now() - liveActivityLastFetch > 60000) await loadLiveActivity(false);
+                if (document.hidden || !document.body.classList.contains('gmailku-live-ready')) return;
+                if (Date.now() - liveActivityLastFetch > 30000) await loadLiveActivity(false);
                 rotateLiveActivity();
-            }, 60000);
+            }, 30000);
             if (liveActivityChannel) return;
             liveActivityChannel = supabaseClient.channel('gmailku-live-activity')
                 .on('postgres_changes',{event:'INSERT',schema:'public',table:'live_activity_notifications'},handleIncomingLiveActivity)
@@ -3645,6 +3896,296 @@ Tanggal: ${dateText}`;
                 return { success: true };
             }
             throw new Error('Jenis tindakan admin tidak dikenal.');
+        }
+
+
+        // CUSTOMER SERVICE CHAT (Supabase tables: cs_conversations, cs_messages, cs_admin_presence)
+        let csConversationId = null;
+        let csUserRealtimeChannel = null;
+        let csAdminInboxChannel = null;
+        let csAdminChatChannel = null;
+        let csPresenceTimer = null;
+        let csPresenceCheckTimer = null;
+        let selectedAdminCsConversationId = null;
+        let csAdminUnreadTotal = 0;
+
+        function csSafeText(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+        }
+        function csScrollToBottom(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollTop = el.scrollHeight;
+        }
+        function renderCsMessages(targetId, rows) {
+            const out = document.getElementById(targetId);
+            if (!out) return;
+            if (!rows?.length) {
+                out.innerHTML = '<p class="text-center text-xs text-gray-500 py-8">Belum ada pesan. Silakan mulai percakapan.</p>';
+                return;
+            }
+            out.innerHTML = rows.map(m => `<div class="flex flex-col ${m.sender_role === 'admin' ? 'items-start' : 'items-end'}"><div class="cs-chat-bubble ${m.sender_role === 'admin' ? 'cs-chat-admin' : 'cs-chat-user'}">${csSafeText(m.body).replace(/\n/g,'<br>')}</div><span class="text-[9px] text-gray-400 mt-1 px-1">${m.is_ai ? '<span class=\"font-extrabold text-violet-600\">AI</span> · ' : (m.sender_role === 'admin' ? 'Admin GmailKu' : 'Anda')} · ${new Date(m.created_at).toLocaleString('id-ID',{dateStyle:'short',timeStyle:'short'})}</span></div>`).join('');
+            csScrollToBottom(targetId);
+        }
+        async function ensureCsConversation() {
+            if (!currentUser?.id || currentUser.isDemo) throw new Error('Chat Customer Service memerlukan akun yang terhubung ke server.');
+            const {data:existing,error:findError} = await supabaseClient.from('cs_conversations')
+                .select('id,user_id,user_name,dana_no,status,admin_unread')
+                .eq('user_id',currentUser.id).maybeSingle();
+            if (findError) throw findError;
+            if (existing) { csConversationId = existing.id; return existing; }
+            const {data,error} = await supabaseClient.from('cs_conversations').insert({
+                user_id:currentUser.id,user_name:currentUser.fullName,dana_no:currentUser.danaNo,status:'open'
+            }).select('id,user_id,user_name,dana_no,status,admin_unread').single();
+            if (error) throw error;
+            csConversationId = data.id;
+            return data;
+        }
+        let csReturnView = 'home';
+        async function openCustomerService() {
+            if (!currentUser) return;
+            const candidates=['home','storan','riwayat','profil','admin','wallet','mail'];
+            const active=candidates.find(v=>!document.getElementById('view-'+v)?.classList.contains('hidden'));
+            if(active) csReturnView=active;
+            navigateTo('cs');
+        }
+        function closeCustomerService(){ navigateTo(csReturnView || 'home'); }
+        function pinCsLauncherToViewport(){
+            const launcher=document.getElementById('cs-floating-button');
+            if(launcher && launcher.parentElement!==document.body) document.body.appendChild(launcher);
+        }
+        if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',pinCsLauncherToViewport,{once:true});
+        else pinCsLauncherToViewport();
+        async function loadCustomerChat() {
+            if (!currentUser?.id || currentUser.isDemo) {
+                const out=document.getElementById('cs-chat-messages');
+                if(out) out.innerHTML='<p class="text-center text-xs text-gray-500 py-8">Chat CS tersedia setelah login menggunakan akun GmailKu yang terdaftar.</p>';
+                return;
+            }
+            try {
+                const convo=await ensureCsConversation();
+                const {data,error}=await supabaseClient.from('cs_messages').select('id,conversation_id,sender_id,sender_role,body,is_ai,created_at')
+                    .eq('conversation_id',convo.id).order('created_at',{ascending:true}).limit(300);
+                if(error) throw error;
+                renderCsMessages('cs-chat-messages',data||[]);
+                if(csUserRealtimeChannel) await supabaseClient.removeChannel(csUserRealtimeChannel);
+                csUserRealtimeChannel=supabaseClient.channel('cs-user-'+convo.id)
+                    .on('postgres_changes',{event:'INSERT',schema:'public',table:'cs_messages',filter:'conversation_id=eq.'+convo.id},payload=>{
+                        loadCustomerChatMessagesOnly();
+                    }).subscribe();
+                await supabaseClient.from('cs_messages').update({read_at:new Date().toISOString()})
+                    .eq('conversation_id',convo.id).eq('sender_role','admin').is('read_at',null);
+            } catch(e) {
+                const out=document.getElementById('cs-chat-messages');
+                if(out) out.innerHTML=`<p class="text-center text-xs text-rose-600 py-8">Chat belum dapat dimuat: ${csSafeText(e.message)}. Pastikan SQL Customer Service sudah dijalankan di Supabase.</p>`;
+            }
+        }
+        async function loadCustomerChatMessagesOnly() {
+            if(!csConversationId) return;
+            const {data,error}=await supabaseClient.from('cs_messages').select('id,conversation_id,sender_id,sender_role,body,is_ai,created_at')
+                .eq('conversation_id',csConversationId).order('created_at',{ascending:true}).limit(300);
+            if(!error) renderCsMessages('cs-chat-messages',data||[]);
+        }
+        async function sendCustomerMessage(event) {
+            event?.preventDefault();
+            const input=document.getElementById('cs-message-input');
+            const body=String(input?.value||'').trim();
+            if(!body || !currentUser?.id) return;
+            const button=document.getElementById('cs-send-button');
+            if(button) button.disabled=true;
+            try {
+                const convo=await ensureCsConversation();
+                const {error}=await supabaseClient.from('cs_messages').insert({
+                    conversation_id:convo.id,sender_id:currentUser.id,sender_role:'user',body
+                });
+                if(error) throw error;
+                input.value='';
+                await loadCustomerChatMessagesOnly();
+            } catch(e) { showGameModal('PESAN GAGAL DIKIRIM',e.message,'error'); }
+            finally { if(button) button.disabled=false; }
+        }
+        async function refreshCsAdminStatus() {
+            const label=document.getElementById('cs-admin-status');
+            if(!label) return;
+            const {data,error}=await supabaseClient.from('cs_admin_presence').select('is_online').eq('id',1).maybeSingle();
+            const active=!error && data?.is_online === true;
+            label.textContent=active?'● Online':'● Offline';
+            label.className='text-xs font-extrabold '+(active?'text-emerald-600':'text-gray-500');
+        }
+        async function setCsAdminPresence(online) {
+            if(!currentUser?.isAdmin) return;
+            const {error}=await supabaseClient.from('cs_admin_presence').upsert({id:1,is_online:!!online,last_seen:new Date().toISOString(),updated_by:currentUser.id},{onConflict:'id'});
+            if(error) throw error;
+            updateAdminCsPresenceControls(!!online);
+        }
+        function updateAdminCsPresenceControls(online) {
+            const label=document.getElementById('admin-cs-presence-label');
+            const on=document.getElementById('admin-cs-online-btn');
+            const off=document.getElementById('admin-cs-offline-btn');
+            if(label){label.textContent=online?'● Status: ONLINE':'● Status: OFFLINE';label.className='text-xs font-extrabold mt-1 '+(online?'text-emerald-600':'text-gray-500');}
+            if(on) on.className='neo-btn '+(online?'neo-btn-mint':'neo-btn-white')+' px-4 py-2 text-xs';
+            if(off) off.className='neo-btn '+(!online?'neo-btn-rose':'neo-btn-white')+' px-4 py-2 text-xs';
+        }
+        async function loadAdminCsPresenceControls() {
+            if(!currentUser?.isAdmin) return;
+            const {data,error}=await supabaseClient.from('cs_admin_presence').select('is_online').eq('id',1).maybeSingle();
+            if(error) { const label=document.getElementById('admin-cs-presence-label'); if(label) label.textContent='Gagal memuat status'; return; }
+            updateAdminCsPresenceControls(data?.is_online===true);
+        }
+        async function syncMarketStatusFromServer() {
+            if (!supabaseClient) return isMarketOpenNow();
+            try {
+                const { data: row2, error: err2 } = await supabaseClient
+                    .from('cs_admin_presence')
+                    .select('is_online')
+                    .eq('id', 2)
+                    .maybeSingle();
+                if (!err2 && row2 && typeof row2.is_online === 'boolean') {
+                    setLocalMarketOpenState(row2.is_online);
+                    return row2.is_online;
+                }
+            } catch (_) {}
+            updateMarketSchedule();
+            return isMarketOpenNow();
+        }
+
+        function ensureMarketStatusRealtime() {
+            if (!supabaseClient || marketStatusRealtimeChannel) return;
+            marketStatusRealtimeChannel = supabaseClient.channel('gmailku-market-status')
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'cs_admin_presence', filter: 'id=eq.2' }, (payload) => {
+                    const nextVal = payload?.new?.is_online;
+                    if (typeof nextVal === 'boolean') {
+                        setLocalMarketOpenState(nextVal);
+                    }
+                })
+                .subscribe();
+        }
+
+        window.setMarketManualStatus = async function (openState) {
+            if (!currentUser?.isAdmin) return;
+            const nextOpen = Boolean(openState);
+            setLocalMarketOpenState(nextOpen);
+            if (supabaseClient) {
+                try {
+                    await supabaseClient
+                        .from('cs_admin_presence')
+                        .upsert(
+                            { id: 2, is_online: nextOpen, last_seen: new Date().toISOString(), updated_by: currentUser.id },
+                            { onConflict: 'id' }
+                        );
+                } catch (_) {}
+            }
+            showGameModal(
+                nextOpen ? 'MARKET DIBUKA' : 'STORAN CLOSED',
+                nextOpen ? 'Market sekarang berstatus Open dan Form Storan telah dibuka.' : 'Market sekarang berstatus Close. Form Storan otomatis ditutup dan menampilkan label Storan Closed.',
+                'success'
+            );
+        };
+
+        syncMarketStatusFromServer();
+        ensureMarketStatusRealtime();
+
+        async function setCsAdminManualStatus(online) {
+            if(!currentUser?.isAdmin) return;
+            try { await setCsAdminPresence(online); await refreshCsAdminStatus(); showGameModal('STATUS DIPERBARUI',online?'Customer Service sekarang Online.':'Customer Service sekarang Offline.','success'); }
+            catch(e) { showGameModal('GAGAL MENGUBAH STATUS',e.message,'error'); }
+        }
+        function startCsAdminPresence() {
+            if(!currentUser?.isAdmin) return;
+            loadAdminCsPresenceControls();
+        }
+        document.addEventListener('visibilitychange',()=>{});
+        window.addEventListener('pagehide',()=>{});
+        async function loadAdminCsConversations() {
+            if(!currentUser?.isAdmin) return;
+            const out=document.getElementById('cs-manage-conversation-list');
+            if(!out) return;
+            const {data,error}=await supabaseClient.from('cs_conversations')
+                .select('id,user_id,user_name,dana_no,status,admin_unread,updated_at')
+                .order('admin_unread',{ascending:false}).order('updated_at',{ascending:false}).limit(100);
+            if(error) { out.textContent='Gagal memuat chat: '+error.message; return; }
+            const rawRows=data||[];
+            const rows=rawRows.filter(c=>{
+                const delCutoff=typeof getAdminDeletedConvoCutoff==='function'?getAdminDeletedConvoCutoff(c.id):0;
+                if(!delCutoff) return true;
+                const upd=Date.parse(c.updated_at||'');
+                return Number.isFinite(upd) && upd > delCutoff;
+            });
+            csAdminUnreadTotal=rows.filter(c=>c.admin_unread).length;
+            const badge=document.getElementById('admin-cs-unread-badge');
+            if(badge){badge.textContent=String(csAdminUnreadTotal);badge.classList.toggle('hidden',csAdminUnreadTotal===0);}
+            const floatingBadge=document.getElementById('cs-floating-unread-badge');
+            if(floatingBadge){floatingBadge.textContent=String(csAdminUnreadTotal);floatingBadge.classList.toggle('hidden',csAdminUnreadTotal===0);}
+            const headingBadge=document.getElementById('admin-cs-profile-badge');
+            if(headingBadge){headingBadge.textContent=String(csAdminUnreadTotal);headingBadge.classList.toggle('hidden',csAdminUnreadTotal===0);}
+            if(!rows.length){window.csManagerRows=[];if(typeof renderAdminCsConversationList==='function')renderAdminCsConversationList();else out.innerHTML='<p class="text-xs text-gray-500 py-4">Belum ada user yang mengirim chat.</p>';return;}
+            window.csManagerRows=rows;
+            if (typeof renderAdminCsConversationList === 'function') {
+                renderAdminCsConversationList();
+            } else {
+                out.innerHTML=rows.map(c=>`<button type="button" data-cs-search="${csSafeText((c.user_name||'')+' '+(c.dana_no||''))}" onclick="openAdminCsConversation('${c.id}')" class="cs-wa-conversation"><span class="cs-wa-avatar">${csSafeText((c.user_name||'U').trim().charAt(0).toUpperCase())}</span><span class="min-w-0 flex-1"><span class="flex items-center justify-between gap-2"><b class="block text-sm text-slate-800 truncate">${csSafeText(c.user_name||'Pengguna')}</b><small class="text-[9px] text-slate-400">${new Date(c.updated_at).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}</small></span><span class="block text-[10px] text-slate-500 truncate">DANA: ${csSafeText(c.dana_no||'-')}</span></span>${c.admin_unread?'<span class="cs-unread-count">BARU</span>':''}</button>`).join('');
+            }
+        }
+        async function openAdminCsConversation(id) {
+            if(!currentUser?.isAdmin) return;
+            selectedAdminCsConversationId=id;
+            const panel=document.getElementById('cs-wa-shell');
+            document.getElementById('cs-wa-shell')?.classList.add('chat-selected');
+            const {data:convo,error:convoError}=await supabaseClient.from('cs_conversations')
+                .select('id,user_name,dana_no').eq('id',id).single();
+            if(convoError) return showGameModal('GAGAL MEMBUKA CHAT',convoError.message,'error');
+            const heading=document.getElementById('cs-manage-chat-user');
+            if(heading) heading.textContent=convo.user_name||'Pengguna';
+            const subtitle=document.getElementById('cs-manage-chat-subtitle'); if(subtitle) subtitle.textContent='DANA '+(convo.dana_no||'-');
+            await loadAdminCsMessages();
+            await supabaseClient.from('cs_conversations').update({admin_unread:false}).eq('id',id);
+            await loadAdminCsConversations();
+            if(csAdminChatChannel) await supabaseClient.removeChannel(csAdminChatChannel);
+            csAdminChatChannel=supabaseClient.channel('cs-admin-'+id)
+                .on('postgres_changes',{event:'INSERT',schema:'public',table:'cs_messages',filter:'conversation_id=eq.'+id},()=>loadAdminCsMessages())
+                .subscribe();
+        }
+        async function loadAdminCsMessages() {
+            if(!selectedAdminCsConversationId) return;
+            const {data,error}=await supabaseClient.from('cs_messages').select('id,sender_role,body,is_ai,created_at,read_at')
+                .eq('conversation_id',selectedAdminCsConversationId).order('created_at',{ascending:true}).limit(300);
+            if(error) return;
+            renderCsMessages('cs-manage-chat-messages',data||[]);
+            const chat=document.getElementById('cs-manage-chat-messages'); if(chat) chat.scrollTop=chat.scrollHeight;
+            await supabaseClient.from('cs_messages').update({read_at:new Date().toISOString()})
+                .eq('conversation_id',selectedAdminCsConversationId).eq('sender_role','user').is('read_at',null);
+        }
+        async function sendAdminCsMessage(event) {
+            event?.preventDefault();
+            if(!currentUser?.isAdmin || !selectedAdminCsConversationId) return;
+            const input=document.getElementById('cs-manage-reply-input');
+            const body=String(input?.value||'').trim();
+            if(!body) return;
+            const {error}=await supabaseClient.from('cs_messages').insert({
+                conversation_id:selectedAdminCsConversationId,sender_id:currentUser.id,sender_role:'admin',body
+            });
+            if(error) return showGameModal('BALASAN GAGAL',error.message,'error');
+            input.value='';
+            await loadAdminCsMessages();
+            await loadAdminCsConversations();
+        }
+        async function openAdminCsManager() {
+            if(!currentUser?.isAdmin) return showGameModal('AKSES DITOLAK','Menu ini khusus Admin GmailKu.','error');
+            navigateTo('admin-cs');
+            await loadAdminCsConversations();
+            ensureAdminCsRealtime();
+        }
+        function filterCsManagerConversations() {
+            const q=String(document.getElementById('cs-manage-search')?.value||'').toLowerCase().trim();
+            document.querySelectorAll('#cs-manage-conversation-list [data-cs-search]').forEach(el=>el.classList.toggle('hidden',!el.dataset.csSearch.toLowerCase().includes(q)));
+        }
+        function showCsManagerList(){document.getElementById('cs-wa-shell')?.classList.remove('chat-selected');}
+
+        function ensureAdminCsRealtime() {
+            if(!currentUser?.isAdmin || csAdminInboxChannel) return;
+            csAdminInboxChannel=supabaseClient.channel('cs-admin-inbox')
+                .on('postgres_changes',{event:'*',schema:'public',table:'cs_conversations'},()=>loadAdminCsConversations())
+                .on('postgres_changes',{event:'INSERT',schema:'public',table:'cs_messages'},()=>loadAdminCsConversations())
+                .subscribe();
         }
 
         let adminSearchResults = [];
@@ -4016,6 +4557,487 @@ Tanggal: ${dateText}`;
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startLibraries, { once: true });
         else startLibraries();
         window.addEventListener('resize', () => { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); }, { passive: true });
+    })();
+    </script>
+    <script>
+    // Keep the floating CS launcher outside transformed/overflow containers so it is never clipped.
+    (function relocateCsLauncher(){
+        function moveLauncher(){
+            const launcher=document.getElementById('cs-floating-button');
+            if(launcher && launcher.parentElement!==document.body) document.body.appendChild(launcher);
+        }
+        if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',moveLauncher,{once:true});
+        else moveLauncher();
+    })();
+    </script>
+
+
+    <style id="gmailku-cs-overlay-layer-fix">
+      /* The CS screens are moved to BODY, so no transformed app wrapper can offset them. */
+      #view-cs,
+      #view-admin-cs {
+        position: fixed !important;
+        top: var(--gk-live-notification-height, 58px) !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        inset: var(--gk-live-notification-height, 58px) 0 0 !important;
+        width: 100vw !important;
+        height: calc(100dvh - var(--gk-live-notification-height, 58px)) !important;
+        max-height: calc(100dvh - var(--gk-live-notification-height, 58px)) !important;
+        margin: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        overflow: hidden !important;
+        background: #fff !important;
+        z-index: 2147483646 !important;
+        box-shadow: none !important;
+      }
+      #view-cs.hidden,
+      #view-admin-cs.hidden { display: none !important; }
+      #view-cs:not(.hidden) { display: flex !important; }
+      #view-admin-cs:not(.hidden) { display: block !important; }
+      #live-activity-container {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        z-index: 2147483645 !important;
+      }
+    </style>
+    <script id="gmailku-cs-overlay-layer-fix-js">
+      (function () {
+        function mountCsViews() {
+          const ids = ['view-cs', 'view-admin-cs'];
+          ids.forEach(function (id) {
+            const view = document.getElementById(id);
+            if (view && view.parentElement !== document.body) {
+              document.body.appendChild(view);
+            }
+          });
+          updateLiveNotificationOffset();
+        }
+
+        function updateLiveNotificationOffset() {
+          const live = document.getElementById('live-activity-container');
+          const height = live ? Math.ceil(live.getBoundingClientRect().height) : 58;
+          const safeHeight = Math.max(34, Math.min(height || 58, 120));
+          document.documentElement.style.setProperty('--gk-live-notification-height', safeHeight + 'px');
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', mountCsViews, { once: true });
+        } else {
+          mountCsViews();
+        }
+
+        window.addEventListener('resize', updateLiveNotificationOffset, { passive: true });
+        window.addEventListener('orientationchange', updateLiveNotificationOffset, { passive: true });
+        if (window.ResizeObserver) {
+          const observeLive = function () {
+            const live = document.getElementById('live-activity-container');
+            if (live) new ResizeObserver(updateLiveNotificationOffset).observe(live);
+          };
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', observeLive, { once: true });
+          } else {
+            observeLive();
+          }
+        }
+      })();
+    </script>
+
+
+    <script id="gmailku-cs-three-dot-menus">
+      (function () {
+        let csAdminDeleteMode = false;
+        let csAdminSelectedIds = new Set();
+
+        function closeAllCsDotsMenus() {
+          ['cs-user-dots-menu', 'cs-admin-dots-menu', 'cs-admin-chat-dots-menu'].forEach(function (menuId) {
+            const el = document.getElementById(menuId);
+            if (el) el.classList.add('hidden');
+          });
+          ['cs-user-dots-btn', 'cs-admin-dots-btn', 'cs-admin-chat-dots-btn'].forEach(function (btnId) {
+            const btn = document.getElementById(btnId);
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          });
+        }
+
+        function promoteModalAboveCsOverlay() {
+          ['modal-confirm', 'game-modal'].forEach(function (id) {
+            const el = document.getElementById(id);
+            if (el) {
+              el.classList.add('cs-overlay-top');
+              if (el.parentElement !== document.body) {
+                document.body.appendChild(el);
+              }
+            }
+          });
+        }
+
+        window.toggleCsUserMenu = function (event) {
+          if (event) event.stopPropagation();
+          const menu = document.getElementById('cs-user-dots-menu');
+          const btn = document.getElementById('cs-user-dots-btn');
+          if (!menu) return;
+          const willOpen = menu.classList.contains('hidden');
+          closeAllCsDotsMenus();
+          if (willOpen) {
+            menu.classList.remove('hidden');
+            if (btn) btn.setAttribute('aria-expanded', 'true');
+          }
+        };
+
+        window.toggleCsAdminMenu = function (event) {
+          if (event) event.stopPropagation();
+          const menu = document.getElementById('cs-admin-dots-menu');
+          const btn = document.getElementById('cs-admin-dots-btn');
+          if (!menu) return;
+          const willOpen = menu.classList.contains('hidden');
+          closeAllCsDotsMenus();
+          if (willOpen) {
+            menu.classList.remove('hidden');
+            if (btn) btn.setAttribute('aria-expanded', 'true');
+          }
+        };
+
+        window.toggleCsAdminChatMenu = function (event) {
+          if (event) event.stopPropagation();
+          const menu = document.getElementById('cs-admin-chat-dots-menu');
+          const btn = document.getElementById('cs-admin-chat-dots-btn');
+          if (!menu) return;
+          const willOpen = menu.classList.contains('hidden');
+          closeAllCsDotsMenus();
+          if (willOpen) {
+            menu.classList.remove('hidden');
+            if (btn) btn.setAttribute('aria-expanded', 'true');
+          }
+        };
+
+        document.addEventListener('click', function (event) {
+          if (!event.target.closest('.cs-dots-wrap')) {
+            closeAllCsDotsMenus();
+          }
+        });
+
+        const CS_USER_CLEAR_STORE_KEY = 'gmailku_cs_user_cleared_at_v1';
+        const CS_ADMIN_DELETED_CONVOS_KEY = 'gmailku_cs_admin_deleted_convos_v1';
+
+        function getStoredJsonMap(key) {
+          try {
+            const raw = localStorage.getItem(key);
+            const parsed = raw ? JSON.parse(raw) : {};
+            return parsed && typeof parsed === 'object' ? parsed : {};
+          } catch (_) {
+            return {};
+          }
+        }
+
+        function setStoredJsonMap(key, mapObj) {
+          try {
+            localStorage.setItem(key, JSON.stringify(mapObj || {}));
+          } catch (_) {}
+        }
+
+        window.getUserCsClearCutoff = function (convoId) {
+          if (!convoId) return 0;
+          const map = getStoredJsonMap(CS_USER_CLEAR_STORE_KEY);
+          const val = Number(map[String(convoId)] || 0);
+          return Number.isFinite(val) ? val : 0;
+        }
+
+        function setUserCsClearCutoff(convoId, isoOrMs) {
+          if (!convoId) return;
+          const map = getStoredJsonMap(CS_USER_CLEAR_STORE_KEY);
+          map[String(convoId)] = typeof isoOrMs === 'number' ? isoOrMs : Date.parse(isoOrMs || new Date().toISOString());
+          setStoredJsonMap(CS_USER_CLEAR_STORE_KEY, map);
+        }
+
+        window.getAdminDeletedConvoCutoff = function (convoId) {
+          if (!convoId) return 0;
+          const map = getStoredJsonMap(CS_ADMIN_DELETED_CONVOS_KEY);
+          const val = Number(map[String(convoId)] || 0);
+          return Number.isFinite(val) ? val : 0;
+        }
+
+        function markAdminConvosDeleted(ids, tsMs) {
+          const map = getStoredJsonMap(CS_ADMIN_DELETED_CONVOS_KEY);
+          const stamp = tsMs || Date.now();
+          (ids || []).forEach(function (id) {
+            if (id) map[String(id)] = stamp;
+          });
+          setStoredJsonMap(CS_ADMIN_DELETED_CONVOS_KEY, map);
+        }
+
+        // Pastikan pesan yang sudah dihapus user tidak muncul lagi saat dibuka ulang
+        if (typeof window.renderCsMessages === 'function' && !window.__gkRenderCsMessagesWrapped) {
+          const origRenderCsMessages = window.renderCsMessages;
+          window.renderCsMessages = function (targetId, rows) {
+            let filtered = Array.isArray(rows) ? rows : [];
+            if (targetId === 'cs-chat-messages' && csConversationId) {
+              const cutoff = getUserCsClearCutoff(csConversationId);
+              if (cutoff > 0) {
+                filtered = filtered.filter(function (m) {
+                  const created = Date.parse(m?.created_at || '');
+                  return !Number.isFinite(created) || created > cutoff;
+                });
+              }
+            } else if (targetId === 'cs-manage-chat-messages' && selectedAdminCsConversationId) {
+              const cutoff = getAdminDeletedConvoCutoff(selectedAdminCsConversationId);
+              if (cutoff > 0) {
+                filtered = filtered.filter(function (m) {
+                  const created = Date.parse(m?.created_at || '');
+                  return !Number.isFinite(created) || created > cutoff;
+                });
+              }
+            }
+            return origRenderCsMessages.call(this, targetId, filtered);
+          };
+          window.__gkRenderCsMessagesWrapped = true;
+        }
+
+        // 1. Halaman Chat CS: Hapus Semua Riwayat Chat
+        window.deleteAllUserCsChatHistory = async function () {
+          closeAllCsDotsMenus();
+          if (!currentUser?.id || currentUser.isDemo) {
+            promoteModalAboveCsOverlay();
+            return showGameModal('TIDAK TERSEDIA', 'Riwayat chat CS hanya tersedia untuk akun GmailKu yang terhubung ke server.', 'error');
+          }
+          promoteModalAboveCsOverlay();
+          const confirmed = await askConfirm(
+            'Hapus Semua Riwayat Chat?',
+            'Semua riwayat pesan Anda dengan Customer Service akan dihapus permanen.'
+          );
+          if (!confirmed) return;
+
+          try {
+            const convo = csConversationId ? { id: csConversationId } : await ensureCsConversation();
+            if (!convo?.id) return;
+
+            const { data: latestMsg } = await supabaseClient
+              .from('cs_messages')
+              .select('created_at')
+              .eq('conversation_id', convo.id)
+              .order('created_at', { ascending: false })
+              .limit(1)
+              .maybeSingle();
+
+            const { error: msgError } = await supabaseClient
+              .from('cs_messages')
+              .delete()
+              .eq('conversation_id', convo.id)
+              .select('id');
+            if (msgError) throw msgError;
+
+            await supabaseClient
+              .from('cs_conversations')
+              .update({ admin_unread: false, updated_at: new Date().toISOString() })
+              .eq('id', convo.id);
+
+            const latestMs = latestMsg?.created_at ? Date.parse(latestMsg.created_at) : 0;
+            const cutoffMs = Math.max(Date.now(), Number.isFinite(latestMs) ? latestMs : 0);
+            setUserCsClearCutoff(convo.id, cutoffMs);
+
+            renderCsMessages('cs-chat-messages', []);
+            if (typeof showToast === 'function') {
+              showToast('Semua riwayat chat CS berhasil dihapus.', 'success');
+            }
+          } catch (e) {
+            promoteModalAboveCsOverlay();
+            showGameModal('GAGAL MENGHAPUS RIWAYAT', e?.message || 'Terjadi kesalahan saat menghapus riwayat chat.', 'error');
+          }
+        };
+
+        // 2. Halaman Kelola Customer Service: Hapus Chat (Pilih Salah Satu atau Pilih Semua)
+        function syncAdminCsSelectionUi() {
+          const bar = document.getElementById('cs-manage-select-bar');
+          const countEl = document.getElementById('cs-manage-selected-count');
+          const selectAllEl = document.getElementById('cs-manage-select-all');
+          const deleteBtn = document.getElementById('cs-manage-delete-selected-btn');
+          const rows = Array.isArray(window.csManagerRows) ? window.csManagerRows : [];
+
+          if (bar) bar.classList.toggle('hidden', !csAdminDeleteMode);
+          if (countEl) countEl.textContent = String(csAdminSelectedIds.size);
+          if (deleteBtn) deleteBtn.disabled = csAdminSelectedIds.size === 0;
+          if (selectAllEl) {
+            const validIds = rows.map(r => String(r.id));
+            const allChecked = validIds.length > 0 && validIds.every(id => csAdminSelectedIds.has(id));
+            selectAllEl.checked = allChecked;
+            selectAllEl.indeterminate = !allChecked && csAdminSelectedIds.size > 0;
+          }
+        }
+
+        window.renderAdminCsConversationList = function () {
+          const out = document.getElementById('cs-manage-conversation-list');
+          const rows = Array.isArray(window.csManagerRows) ? window.csManagerRows : [];
+          if (!out) return;
+          if (!rows.length) {
+            csAdminSelectedIds.clear();
+            syncAdminCsSelectionUi();
+            out.innerHTML = '<p class="text-xs text-gray-500 py-4 px-4">Belum ada user yang mengirim chat.</p>';
+            return;
+          }
+
+          // Prune stale IDs
+          const existingIds = new Set(rows.map(r => String(r.id)));
+          Array.from(csAdminSelectedIds).forEach(id => {
+            if (!existingIds.has(id)) csAdminSelectedIds.delete(id);
+          });
+
+          out.innerHTML = rows.map(function (c) {
+            const cid = String(c.id);
+            const isChecked = csAdminSelectedIds.has(cid);
+            const searchKey = csSafeText((c.user_name || '') + ' ' + (c.dana_no || ''));
+            const initial = csSafeText((c.user_name || 'U').trim().charAt(0).toUpperCase());
+            const timeLabel = new Date(c.updated_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            const checkboxHtml = csAdminDeleteMode
+              ? `<input type="checkbox" class="cs-manage-check" ${isChecked ? 'checked' : ''} onclick="event.stopPropagation(); toggleAdminCsChatSelection('${cid}')" aria-label="Pilih chat ${csSafeText(c.user_name || 'Pengguna')}">`
+              : '';
+            const clickHandler = csAdminDeleteMode
+              ? `toggleAdminCsChatSelection('${cid}')`
+              : `openAdminCsConversation('${cid}')`;
+
+            return `<button type="button" data-cs-search="${searchKey}" onclick="${clickHandler}" class="cs-wa-conversation ${csAdminDeleteMode && isChecked ? 'is-selected-for-delete' : ''}">${checkboxHtml}<span class="cs-wa-avatar">${initial}</span><span class="min-w-0 flex-1"><span class="flex items-center justify-between gap-2"><b class="block text-sm text-slate-800 truncate">${csSafeText(c.user_name || 'Pengguna')}</b><small class="text-[9px] text-slate-400">${timeLabel}</small></span><span class="block text-[10px] text-slate-500 truncate">DANA: ${csSafeText(c.dana_no || '-')}</span></span>${c.admin_unread ? '<span class="cs-unread-count">BARU</span>' : ''}</button>`;
+          }).join('');
+
+          if (typeof filterCsManagerConversations === 'function') {
+            filterCsManagerConversations();
+          }
+          syncAdminCsSelectionUi();
+        };
+
+        window.enterAdminCsDeleteMode = function (preselectId) {
+          closeAllCsDotsMenus();
+          if (!currentUser?.isAdmin) return;
+          csAdminDeleteMode = true;
+          csAdminSelectedIds.clear();
+          if (preselectId) {
+            csAdminSelectedIds.add(String(preselectId));
+          }
+          if (typeof showCsManagerList === 'function') {
+            showCsManagerList();
+          }
+          renderAdminCsConversationList();
+        };
+
+        window.openAdminCsSelectModeFromChat = function () {
+          closeAllCsDotsMenus();
+          enterAdminCsDeleteMode(selectedAdminCsConversationId || null);
+        };
+
+        window.exitAdminCsDeleteMode = function () {
+          csAdminDeleteMode = false;
+          csAdminSelectedIds.clear();
+          renderAdminCsConversationList();
+        };
+
+        window.toggleAdminCsChatSelection = function (id) {
+          const cid = String(id || '');
+          if (!cid) return;
+          if (csAdminSelectedIds.has(cid)) {
+            csAdminSelectedIds.delete(cid);
+          } else {
+            csAdminSelectedIds.add(cid);
+          }
+          renderAdminCsConversationList();
+        };
+
+        window.toggleSelectAllAdminCsChats = function (checked) {
+          const rows = Array.isArray(window.csManagerRows) ? window.csManagerRows : [];
+          csAdminSelectedIds.clear();
+          if (checked) {
+            rows.forEach(function (c) {
+              csAdminSelectedIds.add(String(c.id));
+            });
+          }
+          renderAdminCsConversationList();
+        };
+
+        window.deleteSelectedAdminCsChats = async function () {
+          if (!currentUser?.isAdmin) return;
+          const ids = Array.from(csAdminSelectedIds);
+          if (!ids.length) return;
+
+          const totalRows = Array.isArray(window.csManagerRows) ? window.csManagerRows.length : ids.length;
+          const isAll = ids.length === totalRows && totalRows > 0;
+          promoteModalAboveCsOverlay();
+          const confirmed = await askConfirm(
+            isAll ? 'Hapus Semua Chat User?' : `Hapus ${ids.length} Chat User?`,
+            isAll
+              ? 'Semua percakapan dan riwayat pesan dari seluruh user akan dihapus permanen.'
+              : `${ids.length} percakapan user yang dipilih beserta seluruh riwayat pesannya akan dihapus permanen.`
+          );
+          if (!confirmed) return;
+
+          try {
+            const { error: msgError } = await supabaseClient
+              .from('cs_messages')
+              .delete()
+              .in('conversation_id', ids)
+              .select('id');
+            if (msgError) throw msgError;
+
+            const { error: convoError } = await supabaseClient
+              .from('cs_conversations')
+              .delete()
+              .in('id', ids)
+              .select('id');
+            if (convoError) throw convoError;
+
+            // Tandai percakapan sebagai terhapus secara persisten agar tidak muncul kembali jika RLS menunda/membatasi hard delete
+            const rowsBeforeDelete = Array.isArray(window.csManagerRows) ? window.csManagerRows : [];
+            let maxUpdatedMs = Date.now();
+            rowsBeforeDelete.forEach(function (r) {
+              if (ids.includes(String(r.id))) {
+                const t = Date.parse(r.updated_at || '');
+                if (Number.isFinite(t) && t > maxUpdatedMs) maxUpdatedMs = t;
+              }
+            });
+            markAdminConvosDeleted(ids, maxUpdatedMs);
+
+            if (selectedAdminCsConversationId && ids.includes(String(selectedAdminCsConversationId))) {
+              selectedAdminCsConversationId = null;
+              const heading = document.getElementById('cs-manage-chat-user');
+              const subtitle = document.getElementById('cs-manage-chat-subtitle');
+              const msgBox = document.getElementById('cs-manage-chat-messages');
+              if (heading) heading.textContent = 'Pilih percakapan';
+              if (subtitle) subtitle.textContent = 'Pesan pengguna akan muncul di sini';
+              if (msgBox) msgBox.innerHTML = '<div class="m-auto text-center text-xs text-slate-500 bg-white/80 rounded-xl px-5 py-4">Pilih user untuk mulai membalas pesan.</div>';
+            }
+
+            csAdminDeleteMode = false;
+            csAdminSelectedIds.clear();
+            syncAdminCsSelectionUi();
+            await loadAdminCsConversations();
+
+            if (typeof showToast === 'function') {
+              showToast(`${ids.length} chat user berhasil dihapus.`, 'success');
+            }
+          } catch (e) {
+            promoteModalAboveCsOverlay();
+            showGameModal('GAGAL MENGHAPUS CHAT', e?.message || 'Terjadi kesalahan saat menghapus chat user.', 'error');
+          }
+        };
+      })();
+    </script>
+
+    <script id="gmailku-live-visibility-guard">
+    (function () {
+      function syncStartupVisibility() {
+        const loading = document.getElementById('screen-loading');
+        const active = !loading || loading.classList.contains('hidden');
+        document.body.classList.toggle('gmailku-live-ready', active);
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncStartupVisibility, { once: true });
+      } else {
+        syncStartupVisibility();
+      }
+      const loading = document.getElementById('screen-loading');
+      if (loading && window.MutationObserver) {
+        new MutationObserver(syncStartupVisibility).observe(loading, { attributes: true, attributeFilter: ['class'] });
+      }
     })();
     </script>
 
