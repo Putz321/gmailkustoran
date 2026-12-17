@@ -712,6 +712,367 @@
         .lb-card-top3 {
             background: #D2B49C !important;
         }
+
+        /* Cartoon 3D Leaderboard Board Container (Non-plain vibrant background, subtle sheen, twinkling stars) */
+        @keyframes lbBoardSheen {
+            0% {
+                transform: translateX(-160%) skewX(-22deg);
+            }
+            60%, 100% {
+                transform: translateX(280%) skewX(-22deg);
+            }
+        }
+        @keyframes lbBoardStarTwinkle {
+            0%, 100% {
+                opacity: 0.25;
+                transform: scale(0.6) rotate(0deg);
+            }
+            50% {
+                opacity: 0.95;
+                transform: scale(1.18) rotate(24deg);
+            }
+        }
+        @keyframes lbBoardFloatSlow {
+            0%, 100% {
+                transform: translateY(0px) rotate(-6deg);
+            }
+            50% {
+                transform: translateY(-3px) rotate(4deg);
+            }
+        }
+        .lb-board-3d {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 12% 10%, rgba(254, 240, 138, 0.85) 0%, rgba(254, 240, 138, 0) 42%),
+                radial-gradient(circle at 88% 16%, rgba(167, 243, 208, 0.85) 0%, rgba(167, 243, 208, 0) 45%),
+                radial-gradient(circle at 82% 88%, rgba(186, 230, 253, 0.78) 0%, rgba(186, 230, 253, 0) 46%),
+                radial-gradient(circle at 16% 86%, rgba(221, 214, 254, 0.7) 0%, rgba(221, 214, 254, 0) 44%),
+                linear-gradient(155deg, #FFFDF5 0%, #FEF9C3 42%, #ECFDF5 100%) !important;
+            border: 3px solid #111827 !important;
+            border-radius: 24px !important;
+            box-shadow:
+                0 6px 0 #111827,
+                6px 10px 0 rgba(17, 24, 39, 0.92),
+                inset 0 4px 0 rgba(255, 255, 255, 0.95),
+                inset 0 -5px 0 rgba(245, 158, 11, 0.24) !important;
+        }
+        .lb-board-3d::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(17, 24, 39, 0.065) 1.4px, transparent 1.4px);
+            background-size: 16px 16px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .lb-board-3d::after {
+            content: "";
+            position: absolute;
+            top: -15%;
+            left: 0;
+            width: 34%;
+            height: 130%;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+            animation: lbBoardSheen 4.8s ease-in-out infinite;
+            z-index: 0;
+        }
+        .lb-board-3d > * {
+            position: relative;
+            z-index: 1;
+        }
+        .lb-board-decor {
+            position: absolute !important;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0 !important;
+        }
+        .lb-board-star {
+            position: absolute;
+            transform-origin: center;
+        }
+        .lb-board-star-1 {
+            top: 10px;
+            left: 48%;
+            width: 15px;
+            height: 15px;
+            animation: lbBoardStarTwinkle 2.1s ease-in-out infinite;
+        }
+        .lb-board-star-2 {
+            top: 14px;
+            right: 62px;
+            width: 13px;
+            height: 13px;
+            animation: lbBoardStarTwinkle 2.5s ease-in-out 0.5s infinite;
+        }
+        .lb-board-star-3 {
+            bottom: 12px;
+            left: 16px;
+            width: 14px;
+            height: 14px;
+            animation: lbBoardStarTwinkle 2.3s ease-in-out 0.9s infinite;
+        }
+        .lb-board-star-4 {
+            bottom: 10px;
+            right: 20px;
+            width: 16px;
+            height: 16px;
+            animation: lbBoardStarTwinkle 2.6s ease-in-out 0.3s infinite;
+        }
+        .lb-board-star-5 {
+            top: 54px;
+            left: 14px;
+            width: 11px;
+            height: 11px;
+            animation: lbBoardStarTwinkle 2.2s ease-in-out 1.2s infinite;
+        }
+        .lb-board-star-6 {
+            top: 56px;
+            right: 14px;
+            width: 12px;
+            height: 12px;
+            animation: lbBoardStarTwinkle 2.4s ease-in-out 0.7s infinite;
+        }
+        .lb-header-badge-3d {
+            background: #FFFFFF !important;
+            border: 2.5px solid #111827 !important;
+            box-shadow: 0 3px 0 #111827, 3px 4px 0 #111827, inset 0 2px 0 rgba(255, 255, 255, 0.95) !important;
+            animation: none !important;
+            transform: none !important;
+        }
+
+        /* Global Lively Website Backgrounds (Subtle Dot/Grid Texture + Floating Pastel Aura + Twinkling Stars) */
+        @keyframes siteBgDrift {
+            0% {
+                background-position: 0 0, 0 0, 0% 0%, 100% 100%, 50% 50%;
+            }
+            50% {
+                background-position: 16px 16px, 16px 16px, 6% 4%, 94% 96%, 52% 48%;
+            }
+            100% {
+                background-position: 32px 32px, 32px 32px, 0% 0%, 100% 100%, 50% 50%;
+            }
+        }
+        @keyframes siteDotsDrift {
+            0% {
+                background-position: 0 0, 0% 0%, 100% 100%;
+            }
+            100% {
+                background-position: 20px 20px, 4% 3%, 96% 97%;
+            }
+        }
+        .bg-neo-grid {
+            background-color: #FFFDF7;
+            background-image:
+                linear-gradient(to right, rgba(17, 24, 39, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(17, 24, 39, 0.05) 1px, transparent 1px),
+                radial-gradient(circle at 12% 14%, rgba(92, 230, 160, 0.24) 0%, rgba(92, 230, 160, 0) 38%),
+                radial-gradient(circle at 88% 22%, rgba(254, 240, 138, 0.34) 0%, rgba(254, 240, 138, 0) 40%),
+                radial-gradient(circle at 50% 88%, rgba(186, 230, 253, 0.24) 0%, rgba(186, 230, 253, 0) 42%);
+            background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%, 100% 100%;
+            animation: siteBgDrift 24s linear infinite;
+        }
+        .bg-neo-dots {
+            background-color: #FFFDF9;
+            background-image:
+                radial-gradient(rgba(17, 24, 39, 0.085) 1.35px, transparent 1.35px),
+                radial-gradient(circle at 14% 18%, rgba(254, 240, 138, 0.26) 0%, rgba(254, 240, 138, 0) 40%),
+                radial-gradient(circle at 86% 80%, rgba(167, 243, 208, 0.26) 0%, rgba(167, 243, 208, 0) 42%);
+            background-size: 20px 20px, 100% 100%, 100% 100%;
+            animation: siteDotsDrift 22s linear infinite;
+        }
+        .site-ambient-sky {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .site-ambient-star {
+            position: absolute;
+            transform-origin: center;
+            opacity: 0.45;
+            animation: lbBoardStarTwinkle 3.2s ease-in-out infinite;
+        }
+
+        /* Global Cartoon 3D Box Containers (Preserving Each Box's Original Background Color) */
+        .neo-card:not(.lb-board-3d) {
+            position: relative;
+            overflow: hidden;
+            border: 3px solid #111827;
+            border-radius: 22px;
+            background-image:
+                radial-gradient(rgba(17, 24, 39, 0.045) 1.15px, transparent 1.15px),
+                linear-gradient(165deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 48%, rgba(17, 24, 39, 0.035) 100%);
+            background-size: 16px 16px, 100% 100%;
+            box-shadow:
+                0 5px 0 #111827,
+                5px 8px 0 rgba(17, 24, 39, 0.92),
+                inset 0 3px 0 rgba(255, 255, 255, 0.88),
+                inset 0 -4px 0 rgba(17, 24, 39, 0.07);
+        }
+        .neo-card:not(.lb-board-3d)::after {
+            content: "";
+            position: absolute;
+            top: -15%;
+            left: 0;
+            width: 30%;
+            height: 130%;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.32) 50%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+            animation: lbBoardSheen 6.5s ease-in-out infinite;
+            z-index: 0;
+        }
+        .neo-card:not(.lb-board-3d) > * {
+            position: relative;
+            z-index: 1;
+        }
+        .neo-card.neo-card-hover:not(.lb-board-3d):hover {
+            transform: translate(-2px, -3px);
+            box-shadow:
+                0 7px 0 #111827,
+                7px 11px 0 rgba(17, 24, 39, 0.95),
+                inset 0 3px 0 rgba(255, 255, 255, 0.95),
+                inset 0 -4px 0 rgba(17, 24, 39, 0.08);
+        }
+
+        .neo-card-sm:not(.lb-card-top1):not(.lb-card-top2):not(.lb-card-top3) {
+            position: relative;
+            overflow: hidden;
+            border: 2.5px solid #111827;
+            border-radius: 16px;
+            background-image:
+                radial-gradient(rgba(17, 24, 39, 0.04) 1px, transparent 1px),
+                linear-gradient(170deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 55%, rgba(17, 24, 39, 0.03) 100%);
+            background-size: 14px 14px, 100% 100%;
+            box-shadow:
+                0 3px 0 #111827,
+                3px 5px 0 rgba(17, 24, 39, 0.9),
+                inset 0 2px 0 rgba(255, 255, 255, 0.85),
+                inset 0 -3px 0 rgba(17, 24, 39, 0.06);
+        }
+
+        .neo-box-inner {
+            position: relative;
+            border: 2px solid #111827;
+            border-radius: 15px;
+            background-image:
+                radial-gradient(rgba(17, 24, 39, 0.038) 1px, transparent 1px),
+                linear-gradient(175deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 60%, rgba(17, 24, 39, 0.025) 100%);
+            background-size: 14px 14px, 100% 100%;
+            box-shadow:
+                0 2px 0 #111827,
+                2px 3px 0 rgba(17, 24, 39, 0.85),
+                inset 0 2px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        /* Global Cartoon 3D Button & Profile Menu Shimmer Animations */
+        @keyframes neoBtnSheen {
+            0% {
+                transform: translateX(-160%) skewX(-22deg);
+            }
+            55%, 100% {
+                transform: translateX(280%) skewX(-22deg);
+            }
+        }
+        .neo-btn {
+            position: relative;
+            overflow: hidden;
+            border: 2.5px solid #111827;
+            border-radius: 15px;
+            background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0) 52%, rgba(17, 24, 39, 0.08) 100%);
+            box-shadow:
+                0 4px 0 #111827,
+                4px 6px 0 rgba(17, 24, 39, 0.92),
+                inset 0 2px 0 rgba(255, 255, 255, 0.72),
+                inset 0 -3px 0 rgba(17, 24, 39, 0.12);
+        }
+        .neo-btn::after {
+            content: "";
+            position: absolute;
+            top: -25%;
+            left: 0;
+            width: 36%;
+            height: 150%;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.52) 50%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+            animation: neoBtnSheen 3.8s ease-in-out infinite;
+            z-index: 0;
+        }
+        .neo-btn > * {
+            position: relative;
+            z-index: 1;
+        }
+        .neo-btn:hover:not(:disabled) {
+            transform: translate(-1px, -2px);
+            box-shadow:
+                0 5px 0 #111827,
+                5px 8px 0 rgba(17, 24, 39, 0.95),
+                inset 0 2px 0 rgba(255, 255, 255, 0.85),
+                inset 0 -3px 0 rgba(17, 24, 39, 0.14);
+        }
+        .neo-btn:active:not(:disabled) {
+            transform: translate(2px, 3px);
+            box-shadow:
+                0 1px 0 #111827,
+                1px 2px 0 #111827;
+        }
+        .neo-btn:disabled::after {
+            animation: none;
+            opacity: 0;
+        }
+        /* Stagger shimmer timing across Profile Settings buttons so they shimmer rhythmically */
+        #view-profil .neo-btn:nth-of-type(1)::after { animation-delay: 0s; }
+        #view-profil .neo-btn:nth-of-type(2)::after { animation-delay: 0.55s; }
+        #view-profil .neo-btn:nth-of-type(3)::after { animation-delay: 1.1s; }
+        #view-profil .neo-btn:nth-of-type(4)::after { animation-delay: 1.65s; }
+        #view-profil .neo-btn:nth-of-type(5)::after { animation-delay: 2.2s; }
+        #view-profil .neo-btn::after {
+            animation-duration: 3.1s;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.68) 50%, rgba(255,255,255,0) 100%);
+        }
+        /* Shimmer on active navigation buttons, badges, and promo close button */
+        .sidebar-nav-btn.sidebar-active,
+        .btn-nav.nav-active,
+        .neo-badge {
+            position: relative;
+            overflow: hidden;
+        }
+        .sidebar-nav-btn.sidebar-active::after,
+        .btn-nav.nav-active::after,
+        .neo-badge::after {
+            content: "";
+            position: absolute;
+            top: -25%;
+            left: 0;
+            width: 36%;
+            height: 150%;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+            animation: neoBtnSheen 4.2s ease-in-out infinite;
+        }
+        /* Shimmer on Profile Avatar Badge & inner boxes inside Profile Settings */
+        #view-profil .neo-card > .w-20.h-20 {
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 0 #111827, 4px 6px 0 #111827, inset 0 2px 0 rgba(255,255,255,0.85);
+        }
+        #view-profil .neo-card > .w-20.h-20::after,
+        #view-profil .neo-box-inner::after {
+            content: "";
+            position: absolute;
+            top: -25%;
+            left: 0;
+            width: 36%;
+            height: 150%;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+            animation: neoBtnSheen 3.5s ease-in-out infinite;
+        }
+        #view-profil .neo-box-inner {
+            overflow: hidden;
+        }
     </style>
 
     <style>
@@ -722,6 +1083,14 @@
 
 </head>
 <body class="bg-white text-ink antialiased selection:bg-mint selection:text-ink">
+    <div class="site-ambient-sky" aria-hidden="true">
+        <svg class="site-ambient-star" style="top: 9%; left: 6%; width: 15px; height: 15px; animation-delay: 0s;" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#FDE047" stroke="#111827" stroke-width="1.2"/></svg>
+        <svg class="site-ambient-star" style="top: 18%; right: 8%; width: 14px; height: 14px; animation-delay: 0.7s;" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#5CE6A0" stroke="#111827" stroke-width="1.2"/></svg>
+        <svg class="site-ambient-star" style="top: 42%; left: 3%; width: 12px; height: 12px; animation-delay: 1.4s;" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#BAE6FD" stroke="#111827" stroke-width="1.2"/></svg>
+        <svg class="site-ambient-star" style="top: 56%; right: 4%; width: 15px; height: 15px; animation-delay: 0.4s;" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#FEF08A" stroke="#111827" stroke-width="1.2"/></svg>
+        <svg class="site-ambient-star" style="top: 76%; left: 7%; width: 13px; height: 13px; animation-delay: 1.1s;" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#DDD6FE" stroke="#111827" stroke-width="1.2"/></svg>
+        <svg class="site-ambient-star" style="top: 85%; right: 9%; width: 14px; height: 14px; animation-delay: 1.8s;" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#5CE6A0" stroke="#111827" stroke-width="1.2"/></svg>
+    </div>
 
     <!-- VIDEO PANDUAN SISTEM STORAN -->
     <div id="storan-guide-modal" role="dialog" aria-modal="true" aria-labelledby="storan-guide-title" onclick="if(event.target===this) closeStoranGuide()">
@@ -918,9 +1287,9 @@
                 </div>
 
                 <!-- Flat Vector Illustration (SVG) -->
-                <div class="lg:col-span-5">
+                <div class="lg:col-span-5 relative">
+                    <div class="absolute -top-4 -right-3 z-20 neo-badge bg-butter text-ink">New Website</div>
                     <div class="neo-card p-5 sm:p-6 bg-white relative">
-                        <div class="absolute -top-4 -right-3 neo-badge bg-butter text-ink">New Website</div>
                         <svg viewBox="0 0 420 340" class="w-full h-auto" role="img" aria-label="Ilustrasi platform GmailKu">
                             <!-- Background pastel cards -->
                             <rect x="20" y="24" width="380" height="292" rx="22" fill="#FFFDF7" stroke="#111827" stroke-width="3"/>
@@ -1033,11 +1402,19 @@
         <section id="landing-info" class="bg-neo-dots py-16 sm:py-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-start">
                 <!-- Leaderboard Bulanan -->
-                <div class="lg:col-span-5 neo-card p-6 bg-white space-y-4 reveal-item">
+                <div class="lg:col-span-5 neo-card lb-board-3d p-6 space-y-4 reveal-item">
+                    <div class="lb-board-decor" aria-hidden="true">
+                        <svg class="lb-board-star lb-board-star-1" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#FDE047" stroke="#111827" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                        <svg class="lb-board-star lb-board-star-2" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                        <svg class="lb-board-star lb-board-star-3" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#5CE6A0" stroke="#111827" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                        <svg class="lb-board-star lb-board-star-4" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#FDE047" stroke="#111827" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                        <svg class="lb-board-star lb-board-star-5" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#BAE6FD" stroke="#111827" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                        <svg class="lb-board-star lb-board-star-6" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                    </div>
                     <div class="flex items-center justify-between gap-3">
                         <div class="flex items-center gap-3">
-                            <div class="w-11 h-11 rounded-xl bg-butter border-2 border-ink shadow-[3px_3px_0_#111827] flex items-center justify-center">
-                                <svg class="w-6 h-6 text-ink" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8M12 17v4M7 4h10l-1 8H8L7 4zM7 6H3v2a4 4 0 004 4M17 6h4v2a4 4 0 01-4 4"/></svg>
+                            <div class="w-11 h-11 rounded-xl lb-header-badge-3d flex items-center justify-center shrink-0">
+                                <svg class="h-7 w-7" viewBox="0 0 36 36" fill="none" aria-hidden="true"><defs><linearGradient id="hdrPubGoldBody" x1="6" y1="4" x2="30" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFBEB"/><stop offset="22%" stop-color="#FDE047"/><stop offset="55%" stop-color="#F59E0B"/><stop offset="85%" stop-color="#D97706"/><stop offset="100%" stop-color="#FACC15"/></linearGradient><linearGradient id="hdrPubGoldBase" x1="10" y1="25" x2="26" y2="33" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDE047"/><stop offset="55%" stop-color="#D97706"/><stop offset="100%" stop-color="#92400E"/></linearGradient></defs><path d="M10.6 8.5H7.2a2.7 2.7 0 0 0-2.7 2.7v1.3a5.2 5.2 0 0 0 5.2 5.2h1.2" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#FBBF24"/><path d="M25.4 8.5h3.4a2.7 2.7 0 0 1 2.7 2.7v1.3a5.2 5.2 0 0 1-5.2 5.2h-1.2" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#FBBF24"/><path d="M15.8 22.3h4.4v3.4h-4.4z" fill="url(#hdrPubGoldBase)" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/><rect x="11.2" y="25.7" width="13.6" height="3.3" rx="1.4" fill="url(#hdrPubGoldBase)" stroke="#111827" stroke-width="1.8"/><rect x="9.2" y="29" width="17.6" height="3.5" rx="1.5" fill="#B45309" stroke="#111827" stroke-width="1.8"/><path d="M10.5 6.5h15l-1.3 10.2a6.2 6.2 0 0 1-12.4 0L10.5 6.5Z" fill="url(#hdrPubGoldBody)" stroke="#111827" stroke-width="2" stroke-linejoin="round"/><path d="M13 8.8c0 3.2.5 6.2 1.6 8.2" stroke="#FFFBEB" stroke-width="1.7" stroke-linecap="round" opacity="0.9"/><path d="M18 10.5l1.05 2.15 2.35.34-1.7 1.66.4 2.35L18 15.88l-2.1 1.12.4-2.35-1.7-1.66 2.35-.34L18 10.5Z" fill="#FFFBEB" stroke="#92400E" stroke-width="0.85" stroke-linejoin="round"/><path d="M5.2 2.2l.75 2.05L8 5l-2.05.75L5.2 7.8l-.75-2.05L2.4 5l2.05-.75L5.2 2.2Z" fill="#FEF08A" stroke="#D97706" stroke-width="0.6"/><path d="M30.8 2.4l.75 2.05L33.6 5.2l-2.05.75-.75 2.05-.75-2.05L28 5.2l2.05-.75.75-2.05Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="0.6"/><path d="M4.5 20.5l.55 1.45 1.45.55-1.45.55-.55 1.45-.55-1.45-1.45-.55 1.45-.55.55-1.45Z" fill="#FEF08A" stroke="#D97706" stroke-width="0.5"/><path d="M31.5 19.8l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6.6-1.6Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="0.5"/></svg>
                             </div>
                             <div>
                                 <h3 class="text-xl font-extrabold text-ink">Top Leaderboard</h3>
@@ -1480,11 +1857,19 @@
                     </div>
 
                     <!-- LEADERBOARD TOP PENARIKAN BULANAN -->
-                    <section id="monthly-withdraw-leaderboard" class="neo-card p-5 sm:p-6 bg-white space-y-4">
+                    <section id="monthly-withdraw-leaderboard" class="neo-card lb-board-3d p-5 sm:p-6 space-y-4">
+                    <div class="lb-board-decor" aria-hidden="true">
+                        <svg class="lb-board-star lb-board-star-1" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#FDE047" stroke="#111827" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                        <svg class="lb-board-star lb-board-star-2" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                        <svg class="lb-board-star lb-board-star-3" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#5CE6A0" stroke="#111827" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                        <svg class="lb-board-star lb-board-star-4" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#FDE047" stroke="#111827" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                        <svg class="lb-board-star lb-board-star-5" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#BAE6FD" stroke="#111827" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                        <svg class="lb-board-star lb-board-star-6" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                    </div>
                             <div class="flex items-center justify-between gap-3">
                                 <div class="flex items-center gap-3 min-w-0">
-                                    <div class="w-11 h-11 rounded-xl bg-butter border-2 border-ink shadow-[3px_3px_0_#111827] flex items-center justify-center shrink-0">
-                                        <svg class="w-6 h-6 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10l-1 8H8L7 4Z"/><path d="M7 6H3v2a4 4 0 0 0 4 4M17 6h4v2a4 4 0 0 1-4 4M9 4V2h6v2"/><path d="m10 8 2 2 2-2"/></svg>
+                                    <div class="w-11 h-11 rounded-xl lb-header-badge-3d flex items-center justify-center shrink-0">
+                                        <svg class="h-7 w-7" viewBox="0 0 36 36" fill="none" aria-hidden="true"><defs><linearGradient id="hdrDashGoldBody" x1="6" y1="4" x2="30" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFBEB"/><stop offset="22%" stop-color="#FDE047"/><stop offset="55%" stop-color="#F59E0B"/><stop offset="85%" stop-color="#D97706"/><stop offset="100%" stop-color="#FACC15"/></linearGradient><linearGradient id="hdrDashGoldBase" x1="10" y1="25" x2="26" y2="33" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDE047"/><stop offset="55%" stop-color="#D97706"/><stop offset="100%" stop-color="#92400E"/></linearGradient></defs><path d="M10.6 8.5H7.2a2.7 2.7 0 0 0-2.7 2.7v1.3a5.2 5.2 0 0 0 5.2 5.2h1.2" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#FBBF24"/><path d="M25.4 8.5h3.4a2.7 2.7 0 0 1 2.7 2.7v1.3a5.2 5.2 0 0 1-5.2 5.2h-1.2" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#FBBF24"/><path d="M15.8 22.3h4.4v3.4h-4.4z" fill="url(#hdrDashGoldBase)" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/><rect x="11.2" y="25.7" width="13.6" height="3.3" rx="1.4" fill="url(#hdrDashGoldBase)" stroke="#111827" stroke-width="1.8"/><rect x="9.2" y="29" width="17.6" height="3.5" rx="1.5" fill="#B45309" stroke="#111827" stroke-width="1.8"/><path d="M10.5 6.5h15l-1.3 10.2a6.2 6.2 0 0 1-12.4 0L10.5 6.5Z" fill="url(#hdrDashGoldBody)" stroke="#111827" stroke-width="2" stroke-linejoin="round"/><path d="M13 8.8c0 3.2.5 6.2 1.6 8.2" stroke="#FFFBEB" stroke-width="1.7" stroke-linecap="round" opacity="0.9"/><path d="M18 10.5l1.05 2.15 2.35.34-1.7 1.66.4 2.35L18 15.88l-2.1 1.12.4-2.35-1.7-1.66 2.35-.34L18 10.5Z" fill="#FFFBEB" stroke="#92400E" stroke-width="0.85" stroke-linejoin="round"/><path d="M5.2 2.2l.75 2.05L8 5l-2.05.75L5.2 7.8l-.75-2.05L2.4 5l2.05-.75L5.2 2.2Z" fill="#FEF08A" stroke="#D97706" stroke-width="0.6"/><path d="M30.8 2.4l.75 2.05L33.6 5.2l-2.05.75-.75 2.05-.75-2.05L28 5.2l2.05-.75.75-2.05Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="0.6"/><path d="M4.5 20.5l.55 1.45 1.45.55-1.45.55-.55 1.45-.55-1.45-1.45-.55 1.45-.55.55-1.45Z" fill="#FEF08A" stroke="#D97706" stroke-width="0.5"/><path d="M31.5 19.8l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6.6-1.6Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="0.5"/></svg>
                                     </div>
                                     <div class="min-w-0">
                                         <h3 class="truncate text-lg font-extrabold text-ink">Top Leaderboard</h3>
@@ -1869,8 +2254,8 @@
     <!-- MODALS (NOTIFICATION, CONFIRM, EDIT, INFO) -->
     <!-- ========================================== -->
     <div id="game-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/60 backdrop-blur-sm hidden">
-        <div class="neo-card w-full max-w-sm p-6 text-center modal-enter relative bg-white mt-6">
-            <div id="modal-icon-container" class="w-14 h-14 mx-auto rounded-2xl bg-mint border-2 border-ink shadow-[3px_3px_0_#111827] flex items-center justify-center -mt-12 mb-3">
+        <div class="neo-card w-full max-w-sm p-6 text-center modal-enter relative bg-white">
+            <div id="modal-icon-container" class="w-14 h-14 mx-auto rounded-2xl bg-mint border-2 border-ink shadow-[3px_3px_0_#111827] flex items-center justify-center mb-3.5">
                 <svg id="modal-icon" class="w-7 h-7 text-ink" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
                 </svg>
@@ -3970,13 +4355,13 @@ Tanggal: ${dateText}`;
 
             if (iconContainer && iconSvg) {
                 if (type === 'success') {
-                    iconContainer.className = 'w-14 h-14 mx-auto rounded-2xl bg-mint border-2 border-ink shadow-[3px_3px_0_#111827] flex items-center justify-center -mt-12 mb-3';
+                    iconContainer.className = 'w-14 h-14 mx-auto rounded-2xl bg-mint border-2 border-ink shadow-[3px_3px_0_#111827] flex items-center justify-center mb-3.5';
                     iconSvg.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>`;
                 } else if (type === 'error') {
-                    iconContainer.className = 'w-14 h-14 mx-auto rounded-2xl bg-rosePastel border-2 border-ink shadow-[3px_3px_0_#111827] flex items-center justify-center -mt-12 mb-3';
+                    iconContainer.className = 'w-14 h-14 mx-auto rounded-2xl bg-rosePastel border-2 border-ink shadow-[3px_3px_0_#111827] flex items-center justify-center mb-3.5';
                     iconSvg.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>`;
                 } else {
-                    iconContainer.className = 'w-14 h-14 mx-auto rounded-2xl bg-skyPastel border-2 border-ink shadow-[3px_3px_0_#111827] flex items-center justify-center -mt-12 mb-3';
+                    iconContainer.className = 'w-14 h-14 mx-auto rounded-2xl bg-skyPastel border-2 border-ink shadow-[3px_3px_0_#111827] flex items-center justify-center mb-3.5';
                     iconSvg.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>`;
                 }
             }
