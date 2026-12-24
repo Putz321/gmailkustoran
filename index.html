@@ -1936,7 +1936,7 @@
                             <svg class="w-6 h-6 text-rose-700" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                         </div>
                         <h3 class="font-extrabold text-rose-900 text-lg">MARKET SEDANG TUTUP</h3>
-                        <p class="text-xs font-semibold text-rose-950 leading-relaxed">Market hanya buka Senin–Jumat pukul 06:00–17:00 WIB. Sabtu–Minggu tutup sepanjang hari.</p>
+                        <p id="market-closed-message" class="text-xs font-semibold text-rose-950 leading-relaxed">Market sedang ditutup oleh Admin. Silakan cek kembali nanti.</p>
                         <p id="market-closed-status" class="text-xs font-extrabold text-ink bg-white/70 inline-block px-3 py-1 rounded-full border border-ink">Market dibuka kembali Senin pukul 06:00 WIB.</p>
                     </div>
 
@@ -2112,7 +2112,7 @@
                                 <span id="withdraw-hours-status" class="font-extrabold">Memeriksa jadwal...</span>
                             </div>
                             <p class="font-semibold">Setiap hari, pukul <strong>13.00–20.00 WIB</strong>.</p>
-                            <p id="withdraw-hours-message" class="text-gray-600 font-medium">Permintaan penarikan hanya dapat dikirim selama jam operasional.</p>
+                            <p id="withdraw-hours-message" class="text-gray-600 font-medium">Layanan Withdraw sedang ditutup oleh Admin. Silakan cek kembali nanti.</p>
                         </div>
 
                         <div>
@@ -2128,7 +2128,7 @@
                             <div class="flex justify-between gap-2"><span class="text-gray-600">Tanggal</span><b id="withdraw-receipt-date" class="text-right">-</b></div>
                         </div>
 
-                        <button type="button" onclick="requestWalletWithdrawal()" class="neo-btn neo-btn-mint w-full py-3.5 text-sm">KIRIM PERMINTAAN</button>
+                        <button id="btn-submit-withdraw" type="button" onclick="requestWalletWithdrawal()" class="neo-btn neo-btn-mint w-full py-3.5 text-sm">KIRIM PERMINTAAN</button>
                         <p class="text-[11px] font-semibold text-gray-500">Permintaan berstatus menunggu sampai diperiksa admin. Penolakan mengembalikan saldo secara otomatis.</p>
                     </div>
 
@@ -2181,14 +2181,26 @@
                         <div class="grid sm:grid-cols-2 gap-4">
                             <div class="neo-box-inner p-4 space-y-3">
                                 <div class="flex items-center justify-between gap-2"><strong class="text-sm">Market Storan</strong><span id="admin-market-control-status" class="font-extrabold text-rose-600">TUTUP</span></div>
-                                <div class="grid grid-cols-2 gap-2"><button type="button" onclick="setGmailKuFormStatus('market', true)" class="neo-btn neo-btn-mint py-2 text-xs">BUKA</button><button type="button" onclick="setGmailKuFormStatus('market', false)" class="neo-btn neo-btn-white py-2 text-xs">TUTUP</button></div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button id="admin-market-open-btn" type="button" onclick="setGmailKuFormStatus('market', true)" class="neo-btn neo-btn-white py-2 text-xs">BUKA</button>
+                                    <button id="admin-market-close-btn" type="button" onclick="setGmailKuFormStatus('market', false)" class="neo-btn neo-btn-mint py-2 text-xs">TUTUP</button>
+                                </div>
+                                <label for="admin-market-close-message" class="block text-[11px] font-extrabold text-ink uppercase">Pesan saat Market ditutup</label>
+                                <textarea id="admin-market-close-message" rows="3" maxlength="500" class="neo-input text-xs" placeholder="Tulis informasi penutupan Market untuk pengguna..."></textarea>
+                                <button type="button" onclick="saveGmailKuCloseMessage('market')" class="neo-btn neo-btn-sky w-full py-2 text-xs">SIMPAN PESAN MARKET</button>
                             </div>
                             <div class="neo-box-inner p-4 space-y-3">
                                 <div class="flex items-center justify-between gap-2"><strong class="text-sm">Withdraw</strong><span id="admin-withdraw-control-status" class="font-extrabold text-rose-600">TUTUP</span></div>
-                                <div class="grid grid-cols-2 gap-2"><button type="button" onclick="setGmailKuFormStatus('withdraw', true)" class="neo-btn neo-btn-mint py-2 text-xs">BUKA</button><button type="button" onclick="setGmailKuFormStatus('withdraw', false)" class="neo-btn neo-btn-white py-2 text-xs">TUTUP</button></div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button id="admin-withdraw-open-btn" type="button" onclick="setGmailKuFormStatus('withdraw', true)" class="neo-btn neo-btn-white py-2 text-xs">BUKA</button>
+                                    <button id="admin-withdraw-close-btn" type="button" onclick="setGmailKuFormStatus('withdraw', false)" class="neo-btn neo-btn-mint py-2 text-xs">TUTUP</button>
+                                </div>
+                                <label for="admin-withdraw-close-message" class="block text-[11px] font-extrabold text-ink uppercase">Pesan saat Withdraw ditutup</label>
+                                <textarea id="admin-withdraw-close-message" rows="3" maxlength="500" class="neo-input text-xs" placeholder="Tulis informasi penutupan Withdraw untuk pengguna..."></textarea>
+                                <button type="button" onclick="saveGmailKuCloseMessage('withdraw')" class="neo-btn neo-btn-sky w-full py-2 text-xs">SIMPAN PESAN WITHDRAW</button>
                             </div>
                         </div>
-                        <p class="text-[11px] text-gray-500 font-semibold">Status tersimpan di Supabase dan disinkronkan ke perangkat pengguna.</p>
+                        <p class="text-[11px] text-gray-500 font-semibold">Status dan pesan tersimpan di Supabase serta disinkronkan ke perangkat pengguna secara realtime.</p>
                     </div>
 
                     <div class="grid lg:grid-cols-2 gap-5">
@@ -2510,11 +2522,32 @@
         }
 
         // STATUS FORM DIKENDALIKAN MANUAL OLEH ADMIN MELALUI SUPABASE.
-        let gmailKuFormStatus = { market_open: false, withdraw_open: false };
+        let gmailKuFormStatus = {
+            market_open: false,
+            withdraw_open: false,
+            market_close_message: 'Form Storan sedang ditutup. Silakan cek kembali nanti.',
+            withdraw_close_message: 'Form Withdraw sedang ditutup. Silakan cek kembali nanti.'
+        };
         let gmailKuFormStatusChannel = null;
 
         function isMarketOpenNow() { return gmailKuFormStatus.market_open === true; }
         function isWithdrawOpenNow() { return gmailKuFormStatus.withdraw_open === true; }
+
+        function setGmailKuAdminToggleState(form, isOpen) {
+            const prefix = form === 'market' ? 'market' : 'withdraw';
+            const openButton = document.getElementById(`admin-${prefix}-open-btn`);
+            const closeButton = document.getElementById(`admin-${prefix}-close-btn`);
+            if (openButton) {
+                openButton.classList.toggle('neo-btn-mint', isOpen);
+                openButton.classList.toggle('neo-btn-white', !isOpen);
+                openButton.setAttribute('aria-pressed', String(isOpen));
+            }
+            if (closeButton) {
+                closeButton.classList.toggle('neo-btn-mint', !isOpen);
+                closeButton.classList.toggle('neo-btn-white', isOpen);
+                closeButton.setAttribute('aria-pressed', String(!isOpen));
+            }
+        }
 
         function updateMarketSchedule() {
             const isOpen = isMarketOpenNow();
@@ -2524,57 +2557,109 @@
             const home = document.getElementById('home-market-status-pill');
             const side = document.getElementById('sidebar-market-badge');
             const admin = document.getElementById('admin-market-control-status');
+            const closeMessage = document.getElementById('market-closed-message');
+            const configuredMessage = String(gmailKuFormStatus.market_close_message || '').trim()
+                || 'Form Storan sedang ditutup. Silakan cek kembali nanti.';
             if (landing) { landing.textContent = isOpen ? 'Market BUKA' : 'Market TUTUP'; landing.className = `neo-badge ${isOpen ? 'bg-mintLight text-ink' : 'bg-rosePastel text-rose-900'}`; }
             if (home) home.textContent = `Market: ${isOpen ? 'BUKA' : 'TUTUP'}`;
             if (side) { side.textContent = isOpen ? 'BUKA' : 'TUTUP'; side.className = `font-extrabold ${isOpen ? 'text-mintDeep' : 'text-rose-600'}`; }
             if (admin) { admin.textContent = isOpen ? 'BUKA' : 'TUTUP'; admin.className = `font-extrabold ${isOpen ? 'text-mintDeep' : 'text-rose-600'}`; }
             if (notice) {
                 notice.classList.toggle('hidden', isOpen);
-                const msg = notice.querySelector('#market-closed-status');
-                if (msg) msg.textContent = isOpen ? 'Market sedang dibuka oleh Admin.' : 'Market sedang ditutup oleh Admin. Silakan tunggu informasi pembukaan.';
-                const desc = notice.querySelector('p.text-xs.font-semibold');
-                if (desc) desc.textContent = 'Status Market diatur secara manual oleh Admin GmailKu.';
+                if (closeMessage) closeMessage.textContent = configuredMessage;
+                const heading = notice.querySelector('h3');
+                if (heading) heading.textContent = 'MARKET SEDANG TUTUP';
             }
-            if (submitButton) { submitButton.disabled = !isOpen; submitButton.style.opacity = isOpen ? '' : '0.45'; submitButton.style.cursor = isOpen ? '' : 'not-allowed'; }
+            if (submitButton) {
+                submitButton.disabled = !isOpen;
+                submitButton.style.opacity = isOpen ? '' : '0.45';
+                submitButton.style.cursor = isOpen ? '' : 'not-allowed';
+                submitButton.setAttribute('aria-disabled', String(!isOpen));
+            }
+            setGmailKuAdminToggleState('market', isOpen);
         }
 
         function updateWithdrawSchedule() {
             const isOpen = isWithdrawOpenNow();
-            const button = document.querySelector('#view-wallet button[onclick="requestWalletWithdrawal()"]');
+            const button = document.getElementById('btn-submit-withdraw');
             const status = document.getElementById('withdraw-hours-status');
             const message = document.getElementById('withdraw-hours-message');
             const home = document.getElementById('home-withdraw-status-pill');
             const side = document.getElementById('sidebar-withdraw-badge');
             const admin = document.getElementById('admin-withdraw-control-status');
+            const configuredMessage = String(gmailKuFormStatus.withdraw_close_message || '').trim()
+                || 'Form Withdraw sedang ditutup. Silakan cek kembali nanti.';
             if (home) home.textContent = `Withdraw: ${isOpen ? 'BUKA' : 'TUTUP'}`;
             if (side) { side.textContent = isOpen ? 'BUKA' : 'TUTUP'; side.className = `font-extrabold ${isOpen ? 'text-mintDeep' : 'text-rose-600'}`; }
             if (admin) { admin.textContent = isOpen ? 'BUKA' : 'TUTUP'; admin.className = `font-extrabold ${isOpen ? 'text-mintDeep' : 'text-rose-600'}`; }
             if (status) { status.textContent = isOpen ? 'BUKA' : 'TUTUP'; status.className = `font-extrabold ${isOpen ? 'text-mintDeep' : 'text-rose-600'}`; }
-            if (message) message.textContent = isOpen ? 'Layanan Withdraw sedang dibuka oleh Admin. Silakan kirim permintaan penarikan.' : 'Layanan Withdraw sedang ditutup oleh Admin. Silakan tunggu informasi pembukaan.';
-            if (button) { button.disabled = !isOpen; button.style.opacity = isOpen ? '' : '0.45'; button.style.cursor = isOpen ? '' : 'not-allowed'; button.textContent = isOpen ? 'KIRIM PERMINTAAN' : 'WITHDRAW SEDANG TUTUP'; }
+            if (message) message.textContent = isOpen
+                ? 'Layanan Withdraw sedang dibuka oleh Admin. Silakan kirim permintaan penarikan.'
+                : configuredMessage;
+            if (button) {
+                button.disabled = !isOpen;
+                button.style.opacity = isOpen ? '' : '0.45';
+                button.style.cursor = isOpen ? '' : 'not-allowed';
+                button.textContent = isOpen ? 'KIRIM PERMINTAAN' : 'WITHDRAW SEDANG TUTUP';
+                button.setAttribute('aria-disabled', String(!isOpen));
+            }
+            setGmailKuAdminToggleState('withdraw', isOpen);
         }
 
-        function refreshGmailKuFormStatusUI() { updateMarketSchedule(); updateWithdrawSchedule(); }
+        function refreshGmailKuFormStatusUI() {
+            updateMarketSchedule();
+            updateWithdrawSchedule();
+            const marketInput = document.getElementById('admin-market-close-message');
+            const withdrawInput = document.getElementById('admin-withdraw-close-message');
+            if (marketInput && document.activeElement !== marketInput) marketInput.value = gmailKuFormStatus.market_close_message || '';
+            if (withdrawInput && document.activeElement !== withdrawInput) withdrawInput.value = gmailKuFormStatus.withdraw_close_message || '';
+        }
 
         async function loadGmailKuFormStatus() {
             if (!window.supabase || !supabaseClient) return;
-            const { data, error } = await supabaseClient.from('gmailku_site_controls').select('market_open, withdraw_open').eq('id', 1).maybeSingle();
+            const { data, error } = await supabaseClient
+                .from('gmailku_site_controls')
+                .select('market_open, withdraw_open, market_close_message, withdraw_close_message')
+                .eq('id', 1)
+                .maybeSingle();
             if (!error && data) {
                 gmailKuFormStatus.market_open = data.market_open === true;
                 gmailKuFormStatus.withdraw_open = data.withdraw_open === true;
+                gmailKuFormStatus.market_close_message = data.market_close_message || 'Form Storan sedang ditutup. Silakan cek kembali nanti.';
+                gmailKuFormStatus.withdraw_close_message = data.withdraw_close_message || 'Form Withdraw sedang ditutup. Silakan cek kembali nanti.';
                 refreshGmailKuFormStatusUI();
-            } else if (error) console.error('Gagal memuat status form:', error.message);
+            } else if (error) {
+                console.error('Gagal memuat status form:', error.message);
+            }
         }
 
         async function setGmailKuFormStatus(form, open) {
             if (!currentUser?.isAdmin) return showGameModal('AKSES DITOLAK', 'Hanya admin yang dapat mengubah status form.', 'error');
+            if (!supabaseClient) return showGameModal('SERVER TIDAK TERHUBUNG', 'Koneksi Supabase belum tersedia. Silakan coba kembali.', 'error');
             const field = form === 'market' ? 'market_open' : 'withdraw_open';
             const update = { [field]: open, updated_at: new Date().toISOString(), updated_by: currentUser.id };
             const { error } = await supabaseClient.from('gmailku_site_controls').update(update).eq('id', 1);
-            if (error) return showGameModal('GAGAL MENGUBAH STATUS', 'Pastikan tabel gmailku_site_controls sudah dibuat sesuai SQL setup.', 'error');
+            if (error) return showGameModal('GAGAL MENGUBAH STATUS', error.message || 'Status form gagal disimpan ke Supabase.', 'error');
             gmailKuFormStatus[field] = open;
             refreshGmailKuFormStatusUI();
             showGameModal('STATUS DIPERBARUI', `${form === 'market' ? 'Market Storan' : 'Withdraw'} berhasil ${open ? 'dibuka' : 'ditutup'}.`, 'success');
+        }
+
+        async function saveGmailKuCloseMessage(form) {
+            if (!currentUser?.isAdmin) return showGameModal('AKSES DITOLAK', 'Hanya admin yang dapat mengubah pesan form.', 'error');
+            if (!supabaseClient) return showGameModal('SERVER TIDAK TERHUBUNG', 'Koneksi Supabase belum tersedia. Silakan coba kembali.', 'error');
+            const isMarket = form === 'market';
+            const input = document.getElementById(isMarket ? 'admin-market-close-message' : 'admin-withdraw-close-message');
+            const field = isMarket ? 'market_close_message' : 'withdraw_close_message';
+            const message = String(input?.value || '').trim();
+            if (!message) return showGameModal('PESAN BELUM DIISI', 'Isi pesan yang akan ditampilkan kepada pengguna saat form ditutup.', 'error');
+            if (message.length > 500) return showGameModal('PESAN TERLALU PANJANG', 'Maksimal 500 karakter.', 'error');
+            const update = { [field]: message, updated_at: new Date().toISOString(), updated_by: currentUser.id };
+            const { error } = await supabaseClient.from('gmailku_site_controls').update(update).eq('id', 1);
+            if (error) return showGameModal('GAGAL MENYIMPAN PESAN', error.message || 'Pesan gagal disimpan ke Supabase.', 'error');
+            gmailKuFormStatus[field] = message;
+            refreshGmailKuFormStatusUI();
+            showGameModal('PESAN DISIMPAN', `Pesan penutupan ${isMarket ? 'Market Storan' : 'Withdraw'} berhasil diperbarui.`, 'success');
         }
 
         function subscribeGmailKuFormStatus() {
@@ -2582,8 +2667,11 @@
             gmailKuFormStatusChannel = supabaseClient.channel('gmailku-site-controls-live')
                 .on('postgres_changes', { event: '*', schema: 'public', table: 'gmailku_site_controls' }, payload => {
                     const row = payload.new || {};
+                    if (row.id !== 1) return;
                     gmailKuFormStatus.market_open = row.market_open === true;
                     gmailKuFormStatus.withdraw_open = row.withdraw_open === true;
+                    gmailKuFormStatus.market_close_message = row.market_close_message || 'Form Storan sedang ditutup. Silakan cek kembali nanti.';
+                    gmailKuFormStatus.withdraw_close_message = row.withdraw_close_message || 'Form Withdraw sedang ditutup. Silakan cek kembali nanti.';
                     refreshGmailKuFormStatusUI();
                 }).subscribe();
         }
