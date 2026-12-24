@@ -2173,6 +2173,24 @@
                         <button type="button" onclick="navigateTo('profil')" class="neo-btn neo-btn-white px-4 py-2 text-xs">Kembali ke Profil</button>
                     </div>
 
+                    <div class="neo-card p-5 bg-white space-y-4 mb-5">
+                        <div>
+                            <h3 class="text-base font-extrabold text-ink uppercase">Kontrol Status Form</h3>
+                            <p class="text-xs font-semibold text-gray-600">Buka atau tutup akses form secara manual. Perubahan berlaku untuk seluruh pengguna.</p>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="neo-box-inner p-4 space-y-3">
+                                <div class="flex items-center justify-between gap-2"><strong class="text-sm">Market Storan</strong><span id="admin-market-control-status" class="font-extrabold text-rose-600">TUTUP</span></div>
+                                <div class="grid grid-cols-2 gap-2"><button type="button" onclick="setGmailKuFormStatus('market', true)" class="neo-btn neo-btn-mint py-2 text-xs">BUKA</button><button type="button" onclick="setGmailKuFormStatus('market', false)" class="neo-btn neo-btn-white py-2 text-xs">TUTUP</button></div>
+                            </div>
+                            <div class="neo-box-inner p-4 space-y-3">
+                                <div class="flex items-center justify-between gap-2"><strong class="text-sm">Withdraw</strong><span id="admin-withdraw-control-status" class="font-extrabold text-rose-600">TUTUP</span></div>
+                                <div class="grid grid-cols-2 gap-2"><button type="button" onclick="setGmailKuFormStatus('withdraw', true)" class="neo-btn neo-btn-mint py-2 text-xs">BUKA</button><button type="button" onclick="setGmailKuFormStatus('withdraw', false)" class="neo-btn neo-btn-white py-2 text-xs">TUTUP</button></div>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-gray-500 font-semibold">Status tersimpan di Supabase dan disinkronkan ke perangkat pengguna.</p>
+                    </div>
+
                     <div class="grid lg:grid-cols-2 gap-5">
                         <!-- Cari & Ban User -->
                         <div class="neo-card p-5 bg-white space-y-3">
@@ -2491,107 +2509,86 @@
             });
         }
 
-        function isMarketOpenNow() {
-            const parts = new Intl.DateTimeFormat('en-GB', {
-                timeZone: 'Asia/Jakarta', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-            }).formatToParts(new Date());
-            const part = (type) => parts.find(item => item.type === type)?.value;
-            const weekday = part('weekday');
-            const minuteOfDay = Number(part('hour')) * 60 + Number(part('minute'));
-            return ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(weekday) && minuteOfDay >= 360 && minuteOfDay < 1020;
-        }
+        // STATUS FORM DIKENDALIKAN MANUAL OLEH ADMIN MELALUI SUPABASE.
+        let gmailKuFormStatus = { market_open: false, withdraw_open: false };
+        let gmailKuFormStatusChannel = null;
+
+        function isMarketOpenNow() { return gmailKuFormStatus.market_open === true; }
+        function isWithdrawOpenNow() { return gmailKuFormStatus.withdraw_open === true; }
 
         function updateMarketSchedule() {
+            const isOpen = isMarketOpenNow();
             const notice = document.getElementById('market-closed-notice');
             const submitButton = document.getElementById('btn-submit-storan');
-            const parts = new Intl.DateTimeFormat('en-GB', {
-                timeZone: 'Asia/Jakarta', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-            }).formatToParts(new Date());
-            const part = (type) => parts.find(item => item.type === type)?.value;
-            const weekday = part('weekday');
-            const minuteOfDay = Number(part('hour')) * 60 + Number(part('minute'));
-            const isOpen = isMarketOpenNow();
-
-            // Update Landing & Dashboard Status Pills
-            const landingMarketPill = document.getElementById('landing-market-pill');
-            if (landingMarketPill) {
-                landingMarketPill.textContent = isOpen ? 'Market BUKA (06.00–17.00 WIB)' : 'Market TUTUP';
-                landingMarketPill.className = `neo-badge ${isOpen ? 'bg-mintLight text-ink' : 'bg-rosePastel text-rose-900'}`;
+            const landing = document.getElementById('landing-market-pill');
+            const home = document.getElementById('home-market-status-pill');
+            const side = document.getElementById('sidebar-market-badge');
+            const admin = document.getElementById('admin-market-control-status');
+            if (landing) { landing.textContent = isOpen ? 'Market BUKA' : 'Market TUTUP'; landing.className = `neo-badge ${isOpen ? 'bg-mintLight text-ink' : 'bg-rosePastel text-rose-900'}`; }
+            if (home) home.textContent = `Market: ${isOpen ? 'BUKA' : 'TUTUP'}`;
+            if (side) { side.textContent = isOpen ? 'BUKA' : 'TUTUP'; side.className = `font-extrabold ${isOpen ? 'text-mintDeep' : 'text-rose-600'}`; }
+            if (admin) { admin.textContent = isOpen ? 'BUKA' : 'TUTUP'; admin.className = `font-extrabold ${isOpen ? 'text-mintDeep' : 'text-rose-600'}`; }
+            if (notice) {
+                notice.classList.toggle('hidden', isOpen);
+                const msg = notice.querySelector('#market-closed-status');
+                if (msg) msg.textContent = isOpen ? 'Market sedang dibuka oleh Admin.' : 'Market sedang ditutup oleh Admin. Silakan tunggu informasi pembukaan.';
+                const desc = notice.querySelector('p.text-xs.font-semibold');
+                if (desc) desc.textContent = 'Status Market diatur secara manual oleh Admin GmailKu.';
             }
-            const homeMarketPill = document.getElementById('home-market-status-pill');
-            if (homeMarketPill) homeMarketPill.textContent = `Market: ${isOpen ? 'BUKA' : 'TUTUP'}`;
-            const sideMarketBadge = document.getElementById('sidebar-market-badge');
-            if (sideMarketBadge) {
-                sideMarketBadge.textContent = isOpen ? 'BUKA' : 'TUTUP';
-                sideMarketBadge.className = `font-extrabold ${isOpen ? 'text-mintDeep' : 'text-rose-600'}`;
-            }
-
-            if (!notice || !submitButton) return;
-            notice.classList.toggle('hidden', isOpen);
-            submitButton.disabled = !isOpen;
-            submitButton.style.opacity = isOpen ? '' : '0.45';
-            submitButton.style.cursor = isOpen ? '' : 'not-allowed';
-            const status = document.getElementById('market-closed-status');
-            if (status && !isOpen) {
-                status.textContent = weekday === 'Sat' || weekday === 'Sun'
-                    ? 'Market dibuka kembali Senin pukul 06:00 WIB.'
-                    : (minuteOfDay < 360
-                        ? 'Market dibuka hari ini pukul 06:00 WIB.'
-                        : 'Market dibuka kembali pada hari kerja berikutnya pukul 06:00 WIB.');
-            }
-        }
-        updateMarketSchedule();
-        window.setInterval(updateMarketSchedule, 13000);
-        document.addEventListener('visibilitychange', () => { if (!document.hidden) updateMarketSchedule(); });
-
-        // JAM OPERASIONAL WITHDRAW: buka setiap hari pukul 13.00-20.00 WIB.
-        function getJakartaClockParts() {
-            const parts = new Intl.DateTimeFormat('en-GB', {
-                timeZone: 'Asia/Jakarta', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-            }).formatToParts(new Date());
-            const part = (type) => parts.find(item => item.type === type)?.value;
-            return { weekday: part('weekday'), hour: Number(part('hour')), minute: Number(part('minute')) };
-        }
-
-        function isWithdrawOpenNow() {
-            const { hour, minute } = getJakartaClockParts();
-            const minuteOfDay = hour * 60 + minute;
-            return minuteOfDay >= 780 && minuteOfDay < 1200;
+            if (submitButton) { submitButton.disabled = !isOpen; submitButton.style.opacity = isOpen ? '' : '0.45'; submitButton.style.cursor = isOpen ? '' : 'not-allowed'; }
         }
 
         function updateWithdrawSchedule() {
+            const isOpen = isWithdrawOpenNow();
             const button = document.querySelector('#view-wallet button[onclick="requestWalletWithdrawal()"]');
             const status = document.getElementById('withdraw-hours-status');
             const message = document.getElementById('withdraw-hours-message');
-            const { hour, minute } = getJakartaClockParts();
-            const minuteOfDay = hour * 60 + minute;
-            const isOpen = minuteOfDay >= 780 && minuteOfDay < 1200;
-
-            const homeWithdrawPill = document.getElementById('home-withdraw-status-pill');
-            if (homeWithdrawPill) homeWithdrawPill.textContent = `Withdraw: ${isOpen ? 'BUKA' : 'TUTUP'}`;
-            const sideWithdrawBadge = document.getElementById('sidebar-withdraw-badge');
-            if (sideWithdrawBadge) {
-                sideWithdrawBadge.textContent = isOpen ? 'BUKA' : 'TUTUP';
-                sideWithdrawBadge.className = `font-extrabold ${isOpen ? 'text-mintDeep' : 'text-rose-600'}`;
-            }
-
-            if (!button || !status || !message) return;
-            status.textContent = isOpen ? 'BUKA' : 'TUTUP';
-            status.className = isOpen ? 'font-extrabold text-mintDeep' : 'font-extrabold text-rose-600';
-            message.textContent = isOpen
-                ? 'Layanan Withdraw sedang dibuka. Silakan kirim permintaan penarikan.'
-                : (minuteOfDay < 780
-                    ? 'Withdraw dibuka kembali hari ini pukul 13.00 WIB.'
-                    : 'Withdraw sudah tutup. Layanan dibuka kembali besok pukul 13.00 WIB.');
-            button.disabled = !isOpen;
-            button.style.opacity = isOpen ? '' : '0.45';
-            button.style.cursor = isOpen ? '' : 'not-allowed';
-            button.textContent = isOpen ? 'KIRIM PERMINTAAN' : 'WITHDRAW SEDANG TUTUP';
+            const home = document.getElementById('home-withdraw-status-pill');
+            const side = document.getElementById('sidebar-withdraw-badge');
+            const admin = document.getElementById('admin-withdraw-control-status');
+            if (home) home.textContent = `Withdraw: ${isOpen ? 'BUKA' : 'TUTUP'}`;
+            if (side) { side.textContent = isOpen ? 'BUKA' : 'TUTUP'; side.className = `font-extrabold ${isOpen ? 'text-mintDeep' : 'text-rose-600'}`; }
+            if (admin) { admin.textContent = isOpen ? 'BUKA' : 'TUTUP'; admin.className = `font-extrabold ${isOpen ? 'text-mintDeep' : 'text-rose-600'}`; }
+            if (status) { status.textContent = isOpen ? 'BUKA' : 'TUTUP'; status.className = `font-extrabold ${isOpen ? 'text-mintDeep' : 'text-rose-600'}`; }
+            if (message) message.textContent = isOpen ? 'Layanan Withdraw sedang dibuka oleh Admin. Silakan kirim permintaan penarikan.' : 'Layanan Withdraw sedang ditutup oleh Admin. Silakan tunggu informasi pembukaan.';
+            if (button) { button.disabled = !isOpen; button.style.opacity = isOpen ? '' : '0.45'; button.style.cursor = isOpen ? '' : 'not-allowed'; button.textContent = isOpen ? 'KIRIM PERMINTAAN' : 'WITHDRAW SEDANG TUTUP'; }
         }
 
-        updateWithdrawSchedule();
-        window.setInterval(updateWithdrawSchedule, 13000);
-        document.addEventListener('visibilitychange', () => { if (!document.hidden) updateWithdrawSchedule(); });
+        function refreshGmailKuFormStatusUI() { updateMarketSchedule(); updateWithdrawSchedule(); }
+
+        async function loadGmailKuFormStatus() {
+            if (!window.supabase || !supabaseClient) return;
+            const { data, error } = await supabaseClient.from('gmailku_site_controls').select('market_open, withdraw_open').eq('id', 1).maybeSingle();
+            if (!error && data) {
+                gmailKuFormStatus.market_open = data.market_open === true;
+                gmailKuFormStatus.withdraw_open = data.withdraw_open === true;
+                refreshGmailKuFormStatusUI();
+            } else if (error) console.error('Gagal memuat status form:', error.message);
+        }
+
+        async function setGmailKuFormStatus(form, open) {
+            if (!currentUser?.isAdmin) return showGameModal('AKSES DITOLAK', 'Hanya admin yang dapat mengubah status form.', 'error');
+            const field = form === 'market' ? 'market_open' : 'withdraw_open';
+            const update = { [field]: open, updated_at: new Date().toISOString(), updated_by: currentUser.id };
+            const { error } = await supabaseClient.from('gmailku_site_controls').update(update).eq('id', 1);
+            if (error) return showGameModal('GAGAL MENGUBAH STATUS', 'Pastikan tabel gmailku_site_controls sudah dibuat sesuai SQL setup.', 'error');
+            gmailKuFormStatus[field] = open;
+            refreshGmailKuFormStatusUI();
+            showGameModal('STATUS DIPERBARUI', `${form === 'market' ? 'Market Storan' : 'Withdraw'} berhasil ${open ? 'dibuka' : 'ditutup'}.`, 'success');
+        }
+
+        function subscribeGmailKuFormStatus() {
+            if (!supabaseClient || gmailKuFormStatusChannel) return;
+            gmailKuFormStatusChannel = supabaseClient.channel('gmailku-site-controls-live')
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'gmailku_site_controls' }, payload => {
+                    const row = payload.new || {};
+                    gmailKuFormStatus.market_open = row.market_open === true;
+                    gmailKuFormStatus.withdraw_open = row.withdraw_open === true;
+                    refreshGmailKuFormStatusUI();
+                }).subscribe();
+        }
+        refreshGmailKuFormStatusUI();
+        window.addEventListener('load', () => { loadGmailKuFormStatus(); subscribeGmailKuFormStatus(); });
 
         // KONFIGURASI SUPABASE & EMAILJS
         const SUPABASE_URL = 'https://xynxezltwufdgwwurnej.supabase.co';
